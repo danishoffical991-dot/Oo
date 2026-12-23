@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>School Management System</title>
+<style>
+:root{--n:#101D36;--g:#D5AC55;--bg:#F4F6FA;--s:#fff;--t:#101D36;--m:#667085;--l:#e3e7ee;--ok:#16A36A;--no:#DC4545}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--t);overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--l);border-radius:8px;background:var(--s)}
+:focus-visible{outline:2px solid var(--g)}
+button{padding:8px 14px;border:0;border-radius:8px;background:var(--n);color:#fff;cursor:pointer}
+button.gold{background:var(--g);color:#101D36;font-weight:600}
+button.red{background:var(--no)}
+.full{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:14px;padding:24px;background:var(--n);color:#fff;z-index:9;overflow:auto}
+.full input{color:#101D36;background:#fff;max-width:300px;margin:auto}
+.logo{width:90px;height:90px;margin:auto;border-radius:50%;border:3px solid var(--g);display:grid;place-items:center;font-size:40px;animation:in .9s}
+@keyframes in{from{transform:scale(.4);opacity:0}}
+[hidden]{display:none!important}
+aside{position:fixed;top:0;bottom:0;left:0;width:220px;background:var(--n);color:#fff;padding:12px;overflow:auto;z-index:3}
+aside h3{color:var(--g);padding:8px}
+aside button{display:block;width:100%;text-align:left;background:none;border-left:3px solid transparent;border-radius:0}
+aside button.on{border-color:var(--g);color:var(--g)}
+main{margin-left:220px;padding:16px}
+header,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+header h2{flex:1}
+.bar input,.bar select{width:auto;flex:1;min-width:130px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:14px;margin-bottom:12px}
+.cards .card{margin:0;border-top:3px solid var(--g)}
+.card b{font-size:24px;display:block}
+.tw{overflow-x:auto;background:var(--s);border:1px solid var(--l);border-radius:12px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:9px;text-align:left;border-bottom:1px solid var(--l)}
+th{background:var(--n);color:#fff}
+td img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pb{height:10px;background:var(--l);border-radius:5px;margin-bottom:8px}
+.pb i{display:block;height:100%;background:var(--g);border-radius:5px}
+dialog{width:min(620px,94vw);border:0;border-radius:14px;padding:18px;background:var(--s);color:var(--t);margin:auto}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+nav{display:none}
+#print{display:none}
+@media(max-width:760px){
+aside{transform:translateX(-100%);transition:.2s;bottom:56px}
+aside.open{transform:none}
+main{margin:0;padding:12px 12px 76px}
+nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--n);z-index:4}
+nav button{flex:1;background:none;height:56px;padding:4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.1px}
+.full{background:radial-gradient(circle at 50% -10%,#2a4272,#101D36 55%,#070e1d)}
+.full:before{content:"";position:absolute;inset:18px;border:1px solid #d5ac5566;border-radius:200px 200px 16px 16px;pointer-events:none}
+.full>*{position:relative}.full h1{font-size:clamp(28px,7vw,46px)}
+.logo{width:110px;height:110px;background:#ffffff10;box-shadow:0 0 0 8px #d5ac5522,0 0 50px #d5ac5555;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.full button{padding:12px 36px;border-radius:30px;margin:auto;min-width:220px}
+aside{background:linear-gradient(180deg,#172a4d,#0b1529)}
+aside button{padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:2px}
+aside button.on,aside button:hover{background:#d5ac5522}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}
+button{font-weight:500}button:hover{filter:brightness(1.15)}
+input,select,textarea{border-radius:10px;padding:11px}
+.card,.tw{border-radius:16px;box-shadow:0 8px 24px #101d3610}
+.cards .card{border-top:0;color:var(--m)}.cards b{color:var(--t);font:700 27px Georgia,serif}
+.cards .card span{float:right;font-size:22px;background:#d5ac5525;border-radius:10px;padding:2px 8px}
+.hero{background:linear-gradient(120deg,#101D36,#263f6e);color:#fff;border-bottom:4px solid var(--g)}
+.hero button{background:#ffffff1c;margin:8px 6px 0 0}
+.rings{display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px;text-align:center}
+.ring{width:108px;height:108px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:conic-gradient(var(--g) calc(var(--v)*1%),var(--l) 0)}
+.ring b{width:84px;height:84px;border-radius:50%;background:var(--s);display:grid;place-items:center;font-size:20px}
+th{font-weight:600;padding:12px 10px}tr:nth-child(even) td{background:#8b9bbd10}
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 20px;border-radius:30px;z-index:10}
+dialog::backdrop{background:#070e1dbb}
+@media(min-width:761px){aside{width:240px}main{margin-left:240px;padding:24px 28px}}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}input,select,textarea{font-size:16px}
+:root{color-scheme:light;--bg:#fff}
+body,.full,aside{background:#fff;color:var(--n)}
+.full:before{border-color:#D5AC55}
+aside{top:0;bottom:0;width:250px;transform:translateX(-100%);transition:.2s;box-shadow:4px 0 20px #0002;z-index:5}aside.open{transform:none;visibility:visible}aside{visibility:hidden}
+aside button{color:var(--n)}main{margin:0 auto!important;max-width:1100px;padding:0 14px 30px!important}
+header{background:#fff;border-bottom:2px solid var(--g);flex-wrap:nowrap}header h2{font-size:20px}header span{font-size:12px}
+.icon{background:none;color:var(--n);font-size:26px;padding:2px 10px}
+#menu{position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--l);border-radius:12px;box-shadow:0 10px 30px #0003;padding:6px}
+#menu button{display:block;width:100%;text-align:left;background:none;color:var(--n)}
+.card,.tw{border:0;box-shadow:none;background:none;padding-left:0;padding-right:0}
+th{background:#fff;color:var(--n);border-bottom:2px solid var(--g)}
+.grid,.rings{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;text-align:center;margin-bottom:22px}
+.tool{width:88px;background:none;color:var(--n);padding:0;font-size:12px}
+.tool i{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--g);font:normal 28px system-ui}
+.mini{display:inline-grid;place-items:center;vertical-align:middle;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--g) calc(var(--v)*1%),var(--l) 0)}
+.mini b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;font-size:11px;color:var(--n)}
+main[data-p=Dashboard] .card{background:#fff;border:1px solid var(--l);border-radius:16px;box-shadow:0 8px 24px #101d3610;padding:14px}
+main[data-p=Dashboard] .cards .card{margin:0}
+main[data-p=Dashboard] .hero{background:linear-gradient(120deg,#101D36,#263f6e);color:#fff;border-bottom:4px solid var(--g);margin-bottom:12px}
+.wt{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#10284cf2;color:#f1d28a}
+.wh{background:repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 14px),linear-gradient(170deg,#10284c,#0b3a70 60%,#1762A5);color:#fff;padding:24px 14px 60px;border-radius:0 0 50% 50%/0 0 36px 36px}
+.wi{max-width:560px;margin:auto}
+.sh{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 16px;border-radius:50%;border:3px solid #D5AC55;box-shadow:0 0 30px #d5ac5566}
+.sh img,.sh svg{width:64px;height:64px;object-fit:cover}.wt svg,.wt img{width:32px;height:32px}
+.pl{display:inline-block;border:1px solid #ffffff33;background:#ffffff14;border-radius:30px;padding:6px 16px;margin:5px;font-size:13px}
+.wh h1{font-size:clamp(30px,9vw,50px);text-transform:uppercase;line-height:1.15;margin:10px 0;color:#fff}
+.gt{color:#f1d28a;font:18px/1.9 Georgia,serif;letter-spacing:3px;text-transform:uppercase}
+.tl{color:#D5AC55;border-block:1px solid #d5ac5555;padding:12px 0;margin:16px 0;font-size:12px;font-weight:700}
+.sch{position:relative;margin-top:18px}.sch>svg{width:100%;border-radius:18px;border:5px solid #ffffff22}
+.fl{position:absolute;background:#fff;color:#172033;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:600}
+.ws{max-width:760px;margin:auto;padding:26px 16px 0;scroll-margin-top:50px}
+.ws h2{text-align:left;color:#101D36}.ws h2:after{content:"";display:block;width:46px;height:3px;background:#D5AC55;margin:4px 0 12px}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.wc i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#1762A5,#082D55);font:normal 22px system-ui}
+.wc i span{filter:brightness(0) invert(1)}.wc small{display:block;color:#7B8796}.wc b{display:block}
+.st b{font:700 28px Georgia,serif;color:#1762A5}.st{border-top:3px solid #D5AC55}
+.wf{margin:26px 0;padding:22px;border-radius:22px;background:#10284c;color:#fff}
+.wc>span{display:flex;flex-direction:column}button.wc b{order:-1}
+:root{--n:#082D55;--g:#1762A5;--t:#172033;--m:#7B8796;--s:#fff;--l:#d5e3f2}
+body{background:#fff;color:#101D36;min-height:100vh}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+header,#side,aside{color:var(--t)}
+#menu{color:var(--t)}#menu button{color:var(--t)}
+main .card,main .tw,main .rings,main .grid{background:#fff;color:var(--t);border:1px solid #aad7ff;border-radius:22px;padding:14px;box-shadow:0 10px 26px #0003;margin-bottom:14px}
+main .tw{padding:4px 10px}main .rings .card{box-shadow:none}
+main .cards .card{margin:0;border-radius:20px}
+dialog,input,select,textarea{color:#172033}
+.ch,.cert,.id{color:#172033}
+button{background:#123E69}
+#bnav{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 18px));justify-content:space-around;padding:8px 4px;border-radius:40px;background:rgba(13,56,99,.88);border:1px solid rgba(170,215,255,.35);box-shadow:0 10px 30px #0006;backdrop-filter:blur(12px);z-index:4}
+#bnav button{flex:1;min-width:0;background:none;padding:0;color:#D7E7F7;font-size:10px;letter-spacing:0}
+#bnav svg{display:block;margin:0 auto 2px;width:40px;height:40px;padding:9px;border-radius:50%;fill:none;stroke:currentColor;stroke-width:2;transition:background .2s}
+#bnav .on{color:#fff}#bnav .on svg{background:#123E69;box-shadow:0 0 0 1px #aad7ff}
+#toast{bottom:110px}
+.cloud{display:flex;align-items:center;gap:12px}.cloud img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:auto}.keys button{padding:16px;font-size:20px;border-radius:50px}
+#cout{font-size:26px;text-align:right;max-width:340px;display:block;margin:0 auto 10px}
+button.gold{background:#123E69;color:#fff;border:1px solid #aad7ff}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes shine{to{left:130%}}
+#welcome .wc,main .cards .card{position:relative;overflow:hidden;isolation:isolate;border:1px solid #d5e3f2;transition:opacity .6s,transform .35s,box-shadow .35s}
+#welcome .wc:after,main .cards .card:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#d5ac5540,transparent);transform:skewX(-20deg);pointer-events:none;animation:shine 1.2s .5s}
+#welcome .wc:hover,#welcome .wc:active,main .cards .card:hover,main .cards .card:active{transform:translateY(-4px);box-shadow:0 14px 30px #1762a533;border-color:#D5AC55}
+#welcome .w,main .w{opacity:0;transform:translateY(26px) scale(.96)}
+.wc i{border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #D5AC55;transition:transform .4s}.wc:hover i,.wc:active i{transform:rotate(-10deg) scale(1.1)}
+.sg{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.sg .st:before{content:"";position:absolute;inset:0;z-index:-2;border-radius:50%;background:conic-gradient(#D5AC55,#1762A5,#e8f0fa,#D5AC55);animation:rot 6s linear infinite}
+main .cards .card{border-radius:22px;background:linear-gradient(160deg,#fff 55%,#eaf2fc)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}@keyframes down{from{transform:translateY(-100%)}}
+@keyframes bob{50%{transform:translateY(-9px)}}@keyframes flow{to{background-position:200% center}}
+@keyframes glow{50%{box-shadow:0 0 30px #f1d28acc}}@keyframes rise{from{transform:translateY(0);opacity:0}20%{opacity:.8}to{transform:translateY(-520px);opacity:0}}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(340px)}}@keyframes wave{50%{transform:scaleX(.65) skewY(8deg)}}
+@keyframes bg{50%{filter:hue-rotate(14deg) brightness(1.12)}}@keyframes pop{from{transform:scale(0)}}
+.wt{animation:down .7s both}.wt:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:linear-gradient(90deg,#D5AC55,#f8e5b0)}
+.wh{position:relative;overflow:hidden;animation:bg 9s ease-in-out infinite}.wi{position:relative}
+.dot{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:#f1d28a;box-shadow:0 0 10px #f1d28a;pointer-events:none;animation:rise linear infinite both}
+.wi>*{animation:up .8s both}.wi>:nth-child(2){animation-delay:.15s}.wi>:nth-child(3){animation-delay:.3s}.wi>:nth-child(4){animation-delay:.45s}.wi>:nth-child(5){animation-delay:.6s}.wi>:nth-child(n+6){animation-delay:.75s}
+.wi>.sh{position:relative;animation:up .8s both,bob 4s ease-in-out 1s infinite}
+.sh:before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px dashed #f1d28a;animation:rot 14s linear infinite}
+.wh .wi h1{background:linear-gradient(100deg,#fff 35%,#f1d28a 50%,#fff 65%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s .3s both,flow 4s linear infinite}
+.eb:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(100deg,transparent,#fff9,transparent);animation:shine 2.8s infinite}
+.fl{animation:pop .6s 1.2s both,bob 3.5s ease-in-out 2s infinite}
+.sun{transform-origin:272px 34px;animation:sun 3s ease-in-out infinite}@keyframes sun{50%{transform:scale(1.18)}}
+.cl{animation:drift 16s linear infinite}.cl2{animation-duration:25s;animation-delay:-9s}
+.flag{transform-origin:160px 14px;animation:wave 1.4s ease-in-out infinite}
+.ws h2:after{transition:width .8s .3s}.ws h2.w:after{width:0}
+.wc i span{display:inline-block;animation:bob 3s ease-in-out infinite}
+.wf{background:linear-gradient(120deg,#10284c,#1762A5,#10284c);background-size:200% auto;animation:flow 6s linear infinite}
+@media(prefers-reduced-motion:reduce){*:before,*:after{animation:none!important}.dot{display:none}}
+.wf,.ws h2{transition:opacity .7s,transform .7s}
+@media print{body>*{display:none!important}body>#print{display:block!important;background:#fff;color:#000}
+.cert{break-after:page;margin-bottom:10px;border:6px double #101D36;padding:40px;text-align:center;line-height:1.8}.cert:last-child{break-after:auto}.cert table{color:#000}th{background:#eee;color:#000}.ids{display:flex;flex-wrap:wrap;gap:4mm}.id{width:86mm;min-height:54mm;border:2px solid #101D36;border-radius:8px;padding:6px;font-size:11px;text-align:center;break-inside:avoid;overflow-wrap:anywhere}.id img{display:block;margin:4px auto;width:60px}*{print-color-adjust:exact}}
+
+/* ===== Professional refinements ===== */
+@keyframes nwsweep{0%,55%{left:-75%}100%{left:130%}}
+@keyframes nwcardin{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes nwbob{50%{transform:translateY(-5px)}}
+button{background:linear-gradient(135deg,#1d5591,#0c3566);box-shadow:0 6px 16px #0c356638,inset 0 1px 0 #ffffff33;transition:transform .2s,box-shadow .25s,filter .25s;letter-spacing:.2px}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0c356666,inset 0 1px 0 #ffffff44;filter:brightness(1.08)}
+button:active{transform:translateY(0) scale(.98)}
+button:disabled{opacity:.5;transform:none;box-shadow:none}
+button.gold{background:linear-gradient(135deg,#1d5591,#0c3566);color:#fff;border:1px solid #aad7ff66}
+button.red{background:linear-gradient(135deg,#e5484d,#b4232a)}
+main button:not(.icon),.lcard button,dialog button{position:relative;overflow:hidden}
+main button:not(.icon):after,.lcard button:after,dialog button:after{content:"";position:absolute;top:0;bottom:0;left:-75%;width:45%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:nwsweep 3s ease-in-out infinite;pointer-events:none}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1762A5;box-shadow:0 0 0 3px #1762A524}
+.full{background:radial-gradient(circle at 15% 8%,#1d5591 0,transparent 45%),radial-gradient(circle at 88% 92%,#0a2f5c 0,transparent 50%),#082D55;padding:20px}
+.lcard{width:min(380px,92vw);margin:auto;display:grid;gap:12px;padding:28px 22px;border-radius:24px;background:#ffffff0f;border:1px solid #ffffff26;box-shadow:0 24px 60px #00000066;backdrop-filter:blur(10px);animation:nwcardin .7s both}
+.lbrand{display:grid;justify-items:center;gap:6px;margin-bottom:6px}
+.lmark{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #D5AC55,0 0 30px #d5ac5566;animation:nwbob 4s ease-in-out infinite}
+.lmark svg,.lmark img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+.lbrand h1{font:700 20px/1.3 Georgia,serif;color:#fff;margin:6px 0 0}
+.lbrand p{color:#f1d28a;font-size:12px;letter-spacing:1px;margin:0;text-transform:uppercase}
+.lcard h2{font:600 17px Georgia,serif;color:#fff;margin:4px 0 0;text-align:left}
+.lcard input,.lcard select{color:#101D36;background:#fff;max-width:100%;margin:0;border:1px solid #ffffff55;padding:11px}
+.lshow{display:flex;align-items:center;gap:8px;font-size:13px;color:#d7e7f7;justify-content:flex-start;cursor:pointer}
+.lshow input{width:auto}
+#lmsg{color:#ffb4b4;min-height:1.2em;font-size:13px;margin:0}
+
+/* ===== Navy menu bar (static, no animation) ===== */
+aside,#side{background:linear-gradient(180deg,#0f3d75 0%,#0a2a55 60%,#082047 100%)!important;color:#fff!important;border-right:1px solid #D5AC5544;box-shadow:6px 0 28px #061a3a66}
+aside h3,#side h3{color:#f1d28a!important;letter-spacing:.5px}
+aside button,#side button{color:#e6f0fb!important;background:none!important;border-radius:0 12px 12px 0;box-shadow:none!important}
+aside button.on,#side button.on{background:#D5AC5526!important;color:#f1d28a!important}
+header{background:linear-gradient(120deg,#0f3d75,#0a2a55 60%,#082047)!important;border-bottom:2px solid #D5AC55!important;box-shadow:0 8px 22px #061a3a55;color:#fff}
+header h2{color:#fff!important;text-shadow:0 1px 2px #0006}
+header span{color:#cfe3f7!important}
+header button.icon{background:#ffffff1c!important;box-shadow:none!important;color:#fff}
+#menu{background:#0a2a55;border:1px solid #D5AC5566;border-radius:14px;box-shadow:0 18px 40px #061a3a99;padding:6px}
+#menu button{background:none!important;color:#fff!important;box-shadow:none!important;text-align:left;width:100%;border-radius:10px}
+#menu button:hover{background:#ffffff1c!important;color:#f1d28a!important}
+/* no shine, lift, or motion inside the menu bar */
+header button,header button:after,#menu button,#menu button:after,aside button,aside button:after{animation:none!important;transform:none!important;filter:none!important;transition:none!important}
+header button:after,#menu button:after,aside button:after{display:none!important}
+
+/* ===== Mobile responsive fixes ===== */
+header{position:sticky;top:0;z-index:6;box-sizing:border-box;width:calc(100% + 28px)!important;margin:0 -14px 12px!important;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px!important;flex-wrap:nowrap!important;min-height:52px}
+header h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+header span{white-space:nowrap;font-size:12px}
+header button.icon{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:20px;border-radius:12px}
+#menu{position:absolute;right:10px;top:calc(100% + 6px);min-width:250px;max-height:70vh;overflow:auto;z-index:30;display:grid;gap:2px}
+#menu .mh{padding:8px 12px;color:#f1d28a;font-size:12px;letter-spacing:.5px;border-bottom:1px solid #ffffff22;margin-bottom:4px}
+#menu button{padding:12px 14px;font-size:15px;justify-content:flex-start}
+#scrim{display:none;position:fixed;inset:0;background:#061a3a88;z-index:19}
+aside.open ~ #scrim{display:block}
+@media(max-width:760px){
+  aside,#side{top:0!important;bottom:0!important;height:100vh;height:100dvh;width:min(320px,88vw)!important;max-width:88vw;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:0 20px 20px 0;overflow-y:auto;z-index:20}
+  aside button,#side button{padding:14px 14px;font-size:15px}
+  header span{display:none}
+}
+@media(max-width:360px){header h2{font-size:17px}}
+
+/* ===== Student warning tool ===== */
+.wtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.wtop h3{margin:0}.wtop small{color:var(--m)}
+.rep{background:#D5AC5526;color:#7a5a10;border-radius:10px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.wi-info{background:#eef5fc;border-left:4px solid #1762A5;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
+.wi-info.bad{background:#fdecec;border-left-color:#DC4545;color:#8a1f1f}
+.wform{display:grid;gap:10px}
+.wform textarea{resize:vertical}
+.wform .facts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{padding:6px 10px;font-size:13px}
+
+/* ===== Menu welcome lines, add-student buttons, login polish ===== */
+.sw,.sf{color:#f1d28a;font:700 13px/1.4 system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase;padding:10px 12px;margin:0 0 8px;border-bottom:1px solid #D5AC5544}
+.sf{margin:12px 0 0;border-top:1px solid #D5AC5544;border-bottom:0;text-align:center;opacity:.9}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap}
+.lchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.lchips span{font-size:11px;color:#dfeaf7;background:#ffffff14;border:1px solid #ffffff26;border-radius:20px;padding:4px 10px}
+.lfield{display:grid;gap:5px;text-align:left;font-size:13px;color:#dfeaf7}
+.caps{font-size:12px;color:#ffd27a;text-align:left;margin-top:-6px}
+.lfoot{font-size:12px;color:#b9d2ec;line-height:1.5;border-top:1px solid #ffffff22;padding-top:10px;margin-top:4px}
+.lcard .gold{padding:13px;font-size:15px;letter-spacing:.5px}
+
+/* ===== Face attendance layout ===== */
+.ftop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ftop h3{margin:0}.ftop small{color:var(--m)}
+.fstat{font-size:13px;background:#eef5fc;border:1px solid #aad7ff;border-radius:20px;padding:6px 12px;color:#0c3566}
+.fgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:820px){.fgrid{grid-template-columns:1.3fr 1fr}}
+.fcam{position:relative;background:#061a3a;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 14px 30px #061a3a44;border:2px solid #D5AC55}
+.fcam video,.fcam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcam video{transform:scaleX(-1)}
+.fcam canvas{pointer-events:none;transform:scaleX(-1)}
+.fopt{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0}
+.fopt input{width:auto}
+.flog p{font-size:13px;margin:4px 0;padding:6px 8px;background:#eef5fc;border-radius:8px}
+
+/* ===== Stacked ID and admit cards ===== */
+.ids{display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px 0}
+.ids .id{width:min(560px,100%);background:#fff;border-radius:18px;overflow:hidden;border:1px solid #dfe8f3;box-shadow:0 12px 28px #0a2a5522;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.idh{background:linear-gradient(120deg,#0f3d75,#082047);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #D5AC55}
+.idh span{font:700 16px Georgia,serif}
+.idh small{color:#f1d28a;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.idb{display:flex;gap:14px;padding:14px 16px;align-items:center}
+.idb img,.idb .ph{width:86px;height:98px;border-radius:12px;object-fit:cover;border:2px solid #D5AC55;background:#eef3f9;flex:none}
+.idi{display:grid;gap:3px;color:#172033;font-size:13px}
+.idi b{font-size:16px;color:#0a2a55}
+.idf{background:#f5f8fc;text-align:center;font-size:11px;color:#5b6b80;padding:6px;letter-spacing:.5px}
+.ids .id.adm .idb{padding-bottom:6px}
+.ids .id.adm h2{margin:0 16px;font:700 17px Georgia,serif;color:#0a2a55}
+.ids .id.adm table{margin:10px 0 0}
+.ids .id.adm .idb + .tw,.ids .id.adm .tw{margin:0 16px}
+.ids .id.adm p{margin:8px 16px}
+/* ===== Upload students ===== */
+.utop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.utop h3{margin:0}.utop small{color:var(--m)}
+.ufile{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ufile input[type=file]{max-width:100%}
+.uerr td{background:#fdecec;color:#8a1f1f}
+</style>
+</head>
+<body>
+<div class="full" id="login" hidden>
+<div class="lcard">
+<div class="lbrand"><span class="lmark" id="lmark"></span><h1 id="lname">School Management System</h1><p id="lsoc"></p></div>
+<div class="lchips"><span>Secure sign-in</span><span>Data stays on this device</span><span>Backup and restore</span></div>
+<div class="lfoot" id="lfoot"></div>
+</div>
+</div>
+<aside id="side"></aside>
+<div id="scrim"></div>
+<main id="main"></main>
+<nav id="bnav" aria-label="Main"><button data-t="Dashboard" onclick="nav('Dashboard')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>HOME</button><button data-t="Attendance" onclick="nav('Attendance')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5"/></svg>ATTENDANCE</button><button data-t="Certificates" onclick="nav('Certificates')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v12H5zM8 7h8M8 11h8M9 15v6l3-2 3 2v-6"/></svg>CERTIFICATE</button><button data-t="Census" onclick="nav('Census')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/></svg>REPORTS</button><button data-t="Calculator" onclick="nav('Calculator')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/></svg>CALCULATOR</button></nav>
+<dialog id="dlg"></dialog>
+<div id="print"></div>
+<script>
+try{const z=localStorage.getItem('zoomPct');if(z)document.addEventListener('DOMContentLoaded',()=>main.style.zoom=z)}catch(e){}
+const $=id=>document.getElementById(id);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D={set:{name:'My School'},Students:[],Teachers:[],Staff:[],Classes:[],Fees:[],Results:[],Notices:[],att:{},log:[]},idb,user,page='Dashboard',q='';
+const F={
+Students:['photo:file','gr:GR number*','roll:Roll number','name:Name*','father:Father name*','cls:Class*','section:Section','dob:Date of birth:date','contact:Contact','address:Address','status:Status:Active|Transferred|Left','gender:Gender:Boy|Girl','adm:Admission date:date','bform:B-Form number','bplace:Place of birth','prev:Previous school'],
+Teachers:['name:Name*','subject:Subject','cls:Assigned class','contact:Contact','salary:Salary:number','leave:Leave record'],
+Staff:['name:Name*','post:Designation','contact:Contact','salary:Salary:number','leave:Leave record'],
+Classes:['cls:Class*','section:Section','teacher:Class teacher','subjects:Subjects','timetable:Timetable:area','homework:Homework:area'],
+'Date Sheet':['exam:Exam name*','cls:Class*','subject:Subject*','date:Date:date','time:Time:time'],
+'Warnings':['gr:GR number*','date:Date:date','reason:Reason*','text:Warning message*:area','action:Action taken'],
+'Staff Attendance':['date:Date:date','name:Name*','status:Status:Present|Absent|Leave|Late','note:Note'],
+'Leave':['name:Applicant name*','from:From:date','to:To:date','reason:Reason','status:Status:Pending|Approved|Rejected'],
+'Textbooks':['gr:GR number*','book:Book / set*','date:Issue date:date','session:Session'],
+'Library':['gr:GR number*','book:Book title*','date:Issue date:date','back:Return date:date'],
+'Scholarships':['gr:GR number*','scheme:Scheme / stipend*','amount:Amount:number','date:Date:date','status:Status:Applied|Received|Rejected'],
+'Stock':['item:Item*','qty:Quantity:number','condition:Condition:Good|Repair|Dead stock','date:Date:date','note:Note'],
+'Dispatch':['no:Letter number*','date:Date:date','type:Type:Inward|Outward','party:From / To','subject:Subject'],
+'SMC':['date:Meeting date:date','members:Members present:area','decisions:Decisions:area','funds:Funds used'],
+'Visitors':['date:Date:date','name:Officer / visitor*','post:Designation','remarks:Remarks:area'],
+'Infrastructure':['item:Room / facility*','total:Total:number','working:In working order:number','note:Note'],
+'Holidays':['date:Date:date','title:Occasion*'],
+Results:['gr:GR number*','exam:Exam name*','subject:Subject*','marks:Obtained marks*:number','max:Total marks*:number'],
+Notices:['date:Date:date','title:Title*','text:Details:area']};
+const fields=m=>F[m].map(s=>{let[k,l,t]=s.split(':');if(k=='photo')return{k,l:'Photo',t:'file'};return{k,l:l.replace('*',''),r:l.endsWith('*'),t:t||'text'}});
+const pages=()=>user=='Teacher'?['Dashboard','Students','Attendance','Face Attendance','Results','Date Sheet','Warnings','Library','Notices','Holidays','Calculator']:['Dashboard','Students','Upload Students','Attendance','Face Attendance','Certificates','Warnings','Results','Date Sheet','Census','Teachers','Staff','Staff Attendance','Leave','Classes','Textbooks','Library','Scholarships','Stock','Dispatch','SMC','Visitors','Notices','Holidays','Infrastructure','Calculator','Backup','Settings'];
+const canEdit=()=>user=='Admin'||page=='Results'||page=='Warnings';
+function fix(){Object.keys(F).forEach(k=>D[k]??=[]);D.Issued??=[];D.log??=[]}
+const hasGr=m=>m!='Students'&&F[m]?.some(x=>x.startsWith('gr:'));
+const stu=gr=>D.Students.find(s=>s.gr==gr);
+function toast(m){const e=document.createElement('div');e.id='toast';e.role='status';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+function save(a){if(a){toast(a);D.log.unshift(new Date().toLocaleString()+' · '+user+' · '+a);D.log.length=Math.min(D.log.length,50)}
+const t=idb.transaction('kv','readwrite');t.objectStore('kv').put(D,'db');t.onerror=t.onabort=()=>alert('Data was not saved! Make a backup.')}
+function go(p){if(!user)return;faceStop();page=pages().includes(p)?p:'Dashboard';q='';side.classList.remove('open');draw()}
+const table=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">No records yet.</td></tr>`}</table></div>`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const bar=(l,v)=>`${esc(l)} — ${v}%<div class="pb"><i style="width:${v}%"></i></div>`;
+const grade=p=>p>=80?'A-1':p>=70?'A':p>=60?'B':p>=50?'C':p>=40?'D':p>=33?'E':'F';
+const IC={Calculator:'🧮',Infrastructure:'🏗️',Dashboard:'🏠',Students:'👨‍🎓',Attendance:'✅','Upload Students':'📤','Face Attendance':'🙂',Teachers:'👩‍🏫',Staff:'👥',Classes:'🏫',Results:'🏆','Date Sheet':'🗓️',Warnings:'⚠️',Census:'📊','Staff Attendance':'🕘',Leave:'📝',Textbooks:'📚',Library:'📖',Scholarships:'🎖️',Stock:'📦',Dispatch:'✉️',SMC:'🤝',Visitors:'🔎',Holidays:'🎉',Certificates:'📜',Notices:'📢',Backup:'💾',Settings:'⚙️'};
+const ring=(l,v)=>`<div><div class="ring" style="--v:${v}"><b>${v}%</b></div>${l}</div>`;
+const mini=v=>`<span class="mini" style="--v:${v}"><b>${v}%</b></span>`;
+function mring(list,m){const a=Object.entries(D.att).filter(([d])=>d.startsWith(m)).flatMap(([,x])=>list.map(g=>x[g])).filter(Boolean);return a.length?mini(pct(a.filter(v=>v=='P'||v=='Late').length,a.length)):'—'}
+function nav(p){go(p);scrollTo(0,0)}
+function key(k){const o=$('cout');if(k=='C')o.value='0';else if(k=='⌫')o.value=o.value.slice(0,-1)||'0';else if(k=='='){try{if(!/^[0-9+\-*/.() ]+$/.test(o.value))throw 0;const v=Function('return ('+o.value+')')();o.value=Number.isFinite(v)?String(+v.toFixed(8)):'Error'}catch{o.value='Error'}}else o.value=(o.value=='0'&&k!='.'||o.value=='Error'?'':o.value)+k}
+function addStuBtn(){return user=='Admin'?'<button class="gold" onclick="addStudent()">+ Add student</button>':''}
+function addStudent(){go('Students');form(null)}
+
+/* ===== Face attendance ===== */
+let FS=null,FT=null,FL=false,FBUSY=false,FSEEN={},FLOG=[],FTH=.5,FBLINK=true;
+const FACE_LIB='https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js';
+const FACE_W='https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights';
+const fsetMsg=t=>{const e=$('fstat');if(e)e.textContent=t};
+function facePage(){
+  const d=today(),act=D.Students.filter(s=>s.status=='Active'),enr=act.filter(s=>s.face).length,pres=Object.values(D.att[d]||{}).filter(v=>v=='P'||v=='Late').length;
+  return `<div class="card ftop"><div><h3>Face attendance</h3><small>The camera recognizes a student's face and marks them present.</small></div><span id="fstat" class="fstat">Starting camera…</span></div>
+  <div class="fgrid"><div class="fcam"><video id="fvid" autoplay muted playsinline></video><canvas id="fcv"></canvas></div>
+  <div class="card"><h3>Today</h3><div class="cards"><div class="card"><span>👥</span>Active students<b>${act.length}</b></div><div class="card"><span>🧬</span>Face enrolled<b>${enr}</b></div><div class="card"><span>✅</span>Present today<b>${pres}</b></div></div>
+  <label class="fopt"><input type="checkbox" ${FBLINK?'checked':''} onchange="FBLINK=this.checked">Blink to confirm (prevents cheating with a photo)</label>
+  <label class="fopt">Match strictness <select onchange="FTH=+this.value"><option value=".45" ${FTH==.45?'selected':''}>Strict</option><option value=".5" ${FTH==.5?'selected':''}>Normal</option><option value=".55" ${FTH==.55?'selected':''}>Lenient</option></select></label>
+  <h3>Recent recognitions</h3><div id="flog" class="flog">${FLOG.map(x=>`<p>${esc(x)}</p>`).join('')||'No recognitions yet.'}</div></div></div>
+  ${user=='Admin'?`<div class="card" style="margin-top:14px"><h3>Enrol a student's face</h3><small>Use a well-lit, front-facing photo. Parent or student consent is required before enrolling.</small>
+  <div class="fg" style="margin-top:10px"><label>GR number<input id="fgr" list="fdl" placeholder="GR number"></label><datalist id="fdl">${act.map(s=>`<option value="${esc(s.gr)}">${esc(s.name)}</option>`).join('')}</datalist>
+  <label>Photo<input id="fph" type="file" accept="image/*"></label></div>
+  <label class="fopt"><input id="fcons" type="checkbox"> The parent or student has consented to face scanning</label>
+  <div class="facts"><button class="gold" onclick="faceEnrol()">Enrol face</button> <button class="red" onclick="faceRemove()">Remove face data</button></div></div>`:''}`;
+}
+function faceStop(){clearInterval(FT);FT=null;if(FS){FS.getTracks().forEach(t=>t.stop());FS=null}}
+function loadScript(src){return new Promise((ok,no)=>{if(window.faceapi)return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Face library did not load (check your internet connection)'));document.head.append(s)})}
+async function faceModels(){if(FL)return;await loadScript(FACE_LIB);await Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(FACE_W),faceapi.nets.faceLandmark68Net.loadFromUri(FACE_W),faceapi.nets.faceRecognitionNet.loadFromUri(FACE_W)]);FL=true}
+async function faceStart(){
+  const v=$('fvid');if(!v)return;fsetMsg('Loading models…');
+  try{
+    await faceModels();if(page!='Face Attendance')return;
+    FS=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640}},audio:false});
+    if(page!='Face Attendance'){faceStop();return}
+    v.srcObject=FS;await v.play();fsetMsg('Scanning. Look at the camera');
+    FT=setInterval(faceTick,700);
+  }catch(e){fsetMsg('The camera or face library did not start: '+(e.message||e)+'. Allow camera access and check your internet connection.')}
+}
+const eyeEAR=p=>{const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);return(d(p[1],p[5])+d(p[2],p[4]))/(2*d(p[0],p[3])||1)};
+async function faceTick(){
+  if(FBUSY||!FS||!$('fvid'))return;const v=$('fvid');if(v.readyState<2)return;FBUSY=true;
+  try{
+    const enr=D.Students.filter(s=>s.face&&s.status=='Active');
+    if(!enr.length){fsetMsg('Enroll a student’s face first');return}
+    const dets=await faceapi.detectAllFaces(v,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.5})).withFaceLandmarks().withFaceDescriptors();
+    const matcher=new faceapi.FaceMatcher(enr.map(s=>new faceapi.LabeledFaceDescriptors(s.gr,[Float32Array.from(s.face)])),FTH);
+    const cv=$('fcv'),size={width:v.videoWidth,height:v.videoHeight};
+    faceapi.matchDimensions(cv,size);const rs=faceapi.resizeResults(dets,size);const ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+    const now=Date.now();let note='Scanning. Look at the camera';
+    dets.forEach((det,k)=>{
+      const m=matcher.findBestMatch(det.descriptor);let label='Unknown';
+      if(m.label!='unknown'){
+        const s=stu(m.label);label=s?s.name:'Unknown';const st=FSEEN[m.label]||{closed:false,blink:false,t:0};
+        if(now-st.t>4000){st.closed=false;st.blink=false}
+        const ear=(eyeEAR(det.landmarks.getLeftEye())+eyeEAR(det.landmarks.getRightEye()))/2;
+        if(ear<.21)st.closed=true;else if(st.closed){st.blink=true;st.closed=false}
+        st.t=now;FSEEN[m.label]=st;
+        const d=today(),already=['P','Late'].includes((D.att[d]||{})[m.label]);
+        if(already){label+=' · present';note=`${s.name} is already marked present`}
+        else if(!FBLINK||st.blink){
+          D.att[d]??={};D.att[d][m.label]='P';
+          FLOG.unshift(`${new Date().toLocaleTimeString('en-GB')} · ${s.name} (${s.cls}${s.section?'-'+s.section:''}) · Present`);FLOG.length=Math.min(FLOG.length,30);
+          save(`Face attendance: ${s.name}`);note=`${s.name} marked present`;faceRefresh();
+        }else{label+=' · please blink';note=`${s.name}: blink to confirm`}
+      }
+      const b=rs[k].detection.box;ctx.strokeStyle=label.startsWith('Unknown')?'#DC4545':'#16A36A';ctx.lineWidth=3;ctx.strokeRect(b.x,b.y,b.width,b.height);
+      ctx.font='600 14px system-ui';const tw=ctx.measureText(label).width+12;ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(b.x,Math.max(0,b.y-22),tw,22);ctx.fillStyle='#fff';ctx.fillText(label,b.x+6,Math.max(14,b.y-7));
+    });
+    if(!dets.length)note='No face in view';
+    fsetMsg(note);
+  }catch(e){fsetMsg('Scan problem: '+(e.message||e))}finally{FBUSY=false}
+}
+function faceRefresh(){const f=$('flog');if(f)f.innerHTML=FLOG.map(x=>`<p>${esc(x)}</p>`).join('')||'No recognitions yet.'}
+const loadImg=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('Could not open the photo'));im.src=URL.createObjectURL(f)});
+async function faceEnrol(){
+  if(user!='Admin')return;const s=stu($('fgr').value.trim());
+  if(!s)return alert('No student found with this GR number.');
+  if(!$('fcons').checked)return alert('Check the consent box first.');
+  const f=$('fph').files[0];if(!f)return alert('Choose a photo.');
+  try{
+    fsetMsg('Enrolling face…');await faceModels();const im=await loadImg(f);
+    const d=await faceapi.detectSingleFace(im,new faceapi.TinyFaceDetectorOptions({inputSize:416})).withFaceLandmarks().withFaceDescriptor();
+    if(!d)return alert('No clear face found. Use a well-lit, front-facing photo.');
+    s.face=Array.from(d.descriptor);s.faceConsent=today();save(`Face enrolled: ${s.name}`);draw();
+  }catch(e){alert('Enrollment failed: '+(e.message||e))}
+}
+function faceRemove(){const s=stu($('fgr').value.trim());if(!s)return alert('Enter a GR number.');if(!s.face)return alert('This student’s face is not enrolled.');
+  if(!confirm(`${s.name} : remove face data?`))return;delete s.face;delete s.faceConsent;save(`Face data removed: ${s.name}`);draw()}
+
+/* ===== Upload students file ===== */
+let UROWS=[],UMSG='',UPOL='skip',UROLL=true;
+const XLSX_LIB='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const UMAP={};
+Object.entries({gr:['gr','grno','grnumber','grnum','regno','registrationno','admissionno'],name:['name','studentname','fullname','student'],father:['father','fathername','parent','parentname','guardian','guardianname'],cls:['class','cls','grade','classname','std','standard'],section:['section','sec'],roll:['roll','rollno','rollnumber'],dob:['dob','dateofbirth','birthdate','birth'],contact:['contact','phone','mobile','cell','phoneno','contactno'],address:['address','addr','residence'],status:['status'],gender:['gender','sex'],adm:['admission','admissiondate','admdate','adm'],bform:['bform','bformnumber'],bplace:['placeofbirth','bplace'],prev:['previousschool','prev']}).forEach(([k,list])=>list.forEach(x=>UMAP[x]=k));
+const nk=h=>String(h).toLowerCase().replace(/[^a-z]/g,'');
+function normCls(v){let s=String(v||'').replace(/\b(class|grade|std|standard)\b/ig,'').replace(/\s+/g,' ').trim();if(!s)return'';
+  const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12},R={i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10,xi:11,xii:12},l=s.toLowerCase();
+  if(/^\d+$/.test(l)&&+l>=1&&+l<=12)return String(+l);if(W[l])return String(W[l]);if(R[l])return String(R[l]);return s}
+const UST=v=>{const s=String(v||'').toLowerCase();return s.startsWith('left')?'Left':s.startsWith('transf')?'Transferred':'Active'};
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;
+    else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const hd=(rows.shift()||[]).map(x=>x.trim());
+  return rows.filter(r=>r.some(x=>String(x).trim())).map(r=>Object.fromEntries(hd.map((h,i)=>[h,r[i]??''])))}
+function loadXLSX(){return new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src=XLSX_LIB;s.onload=ok;s.onerror=()=>no(new Error('Excel library did not load (check your internet connection). You can use a CSV file instead.'));document.head.append(s)})}
+function uCheck(list){const seen=new Set();return list.map((o,i)=>{
+  const r={...o,_n:i+2,cls:normCls(o.cls),section:String(o.section||'').toUpperCase(),status:UST(o.status),ok:true,err:'',note:''};
+  const bad=m=>{if(r.ok){r.ok=false;r.err=m}};
+  if(!r.gr)bad('GR number missing');if(!r.name)bad('Naam missing');if(!r.cls)bad('Class missing');
+  if(r.gr&&seen.has(r.gr))bad('Duplicate GR in file');if(r.gr)seen.add(r.gr);
+  const ex=r.gr&&stu(r.gr);
+  if(ex&&UPOL=='skip')bad('GR already exists (skipped)');
+  if(r.ok)r.note=ex?'Update existing':'New student';
+  return r})}
+function uTemplate(){const csv='GR,Name,Father name,Class,Section,Roll,Date of birth,Contact,Address,Status,Gender,Admission date\n1001,Ali Ahmed,Ahmed Khan,9,A,1,2011-05-10,0300-0000000,Karachi,Active,Boy,2023-04-01\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='students-template.csv';a.click()}
+async function uScan(){
+  const f=$('ufile')?.files?.[0];if(!f)return alert('Choose a file first.');
+  UMSG='Scanning file…';draw();
+  try{
+    let raw;
+    if(/\.(csv|txt)$/i.test(f.name))raw=parseCSV(await f.text());
+    else{await loadXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});raw=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false})}
+    const list=raw.map(r=>{const o={};for(const [h,v] of Object.entries(r)){const k=UMAP[nk(h)];if(k&&!o[k])o[k]=String(v??'').trim()}return o}).filter(o=>Object.values(o).some(Boolean));
+    UROWS=uCheck(list);
+    UMSG=`${list.length} rows found. ${UROWS.filter(r=>r.ok).length} ready to import, ${UROWS.filter(r=>!r.ok).length} with problems.`;
+  }catch(e){UROWS=[];UMSG='Could not read the file: '+(e.message||e)}
+  draw();
+}
+function uImport(){
+  const good=UROWS.filter(r=>r.ok);let add=0,upd=0;
+  good.forEach(r=>{
+    const f={name:r.name,father:r.father,cls:r.cls,section:r.section,roll:r.roll,dob:r.dob,contact:r.contact,address:r.address,status:r.status,gender:r.gender,adm:r.adm,bform:r.bform,bplace:r.bplace,prev:r.prev};
+    const ex=stu(r.gr);
+    if(ex){Object.entries(f).forEach(([k,v])=>{if(v)ex[k]=v});upd++}
+    else{D.Students.push({photo:'',gr:r.gr,...f});add++}
+  });
+  const key=s=>s.cls+'|'+(s.section||''),maxRoll={};
+  D.Students.forEach(s=>{const n=parseInt(s.roll);if(n)maxRoll[key(s)]=Math.max(maxRoll[key(s)]||0,n)});
+  if(UROLL)good.filter(r=>!r.roll).forEach(r=>{const s=stu(r.gr);if(s&&!s.roll){maxRoll[key(s)]=(maxRoll[key(s)]||0)+1;s.roll=String(maxRoll[key(s)])}});
+  good.forEach(r=>{if(!D.Classes.some(c=>c.cls==r.cls&&(c.section||'')==(r.section||'')))D.Classes.push({cls:r.cls,section:r.section,teacher:'',subjects:'',timetable:'',homework:''})});
+  const sum={};good.forEach(r=>{const k=r.cls+(r.section?'-'+r.section:'');sum[k]=(sum[k]||0)+1});
+  UMSG=`Import complete: ${add} new, ${upd} updated. Classes: ${Object.entries(sum).map(([k,v])=>`${k} (${v})`).join(', ')||'none'}.`;
+  UROWS=[];save(`Students imported: ${add} new, ${upd} updated`);draw();
+}
+function uploadPage(){
+  const good=UROWS.filter(r=>r.ok),sum={};good.forEach(r=>{const k=r.cls+(r.section?'-'+r.section:'');sum[k]=(sum[k]||0)+1});
+  return `<div class="card utop"><div><h3>Upload students file</h3><small>Choose your CSV or Excel file. Each student is placed in the correct class automatically.</small></div><button onclick="uTemplate()">Download template</button></div>
+  <div class="card"><div class="ufile"><input id="ufile" type="file" accept=".csv,.xlsx,.xls">
+  <select onchange="UPOL=this.value"><option value="skip" ${UPOL=='skip'?'selected':''}>Duplicate GR: Skip</option><option value="update" ${UPOL=='update'?'selected':''}>Duplicate GR: Update</option></select>
+  <label class="fopt"><input type="checkbox" ${UROLL?'checked':''} onchange="UROLL=this.checked">Assign roll numbers automatically if blank</label>
+  <button class="gold" onclick="uScan()">Scan file</button></div><p class="fstat">${esc(UMSG)||'Choose a file and select Scan.'}</p></div>
+  ${UROWS.length?`<div class="card"><h3>Class-wise plan</h3><div class="cards">${Object.entries(sum).map(([k,v])=>`<div class="card"><span>🏫</span>Class ${esc(k)}<b>${v}</b></div>`).join('')||'<small>No rows ready to import.</small>'}</div></div>
+  <div class="card"><h3>Preview</h3>${table(['Row','GR','Name','Class','Section','Roll','Result'],UROWS.map(r=>`<tr class="${r.ok?'':'uerr'}"><td>${r._n}</td><td>${esc(r.gr)}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${esc(r.section)}</td><td>${esc(r.roll)}</td><td>${r.ok?esc(r.note):esc(r.err)}</td></tr>`))}
+  <div class="facts"><button class="gold" ${good.length?'':'disabled'} onclick="uImport()">Import ${good.length} students into their classes</button> <button onclick="UROWS=[];UMSG='';draw()">Clear</button></div></div>`:''}`;
+}
+function fontSz(d){const z=Math.min(1.3,Math.max(.8,(+(main.style.zoom||1))+d/100));main.style.zoom=z;try{localStorage.setItem('zoomPct',z)}catch(e){}}
+function clearLog(){if(!confirm('Clear the activity log?'))return;D.log=[];save('Activity log cleared');draw()}
+function about(){dlg.innerHTML=`<form method="dialog" class="about"><h3>About this system</h3><p>${esc(D.set.name)}</p><p>School Management System · Offline mode · Data is saved on this device.</p><p>Students: ${D.Students.length} · Teachers: ${D.Teachers.length} · Classes: ${D.Classes.length}</p><button class="gold">Close</button></form>`;dlg.showModal()}
+function draw(){
+side.innerHTML=`<div class="sw">Welcome to ${user}</div><h3>${esc(D.set.name)}</h3>`+pages().map(p=>`<button class="${p==page?'on':''}" onclick="go('${p}')">${IC[p]} ${p}</button>`).join('')+`<div class="sf">Welcome to ${user}</div>`;
+const mi=(user=='Admin'?[['⚙️','School settings',"go('Settings')"],['💾','Backup / restore',"go('Backup')"],['🧹','Clear activity log','clearLog()']]:[]).concat([['🖨️','Print current page','printList()'],['🔍','Larger text','fontSz(10)'],['🔎','Smaller text','fontSz(-10)'],['🔄','Refresh data','location.reload()'],['ℹ️','About this system','about()'],['🚪','Logout','location.reload()']]);
+let h=`<header><button class="icon" aria-label="Menu" onclick="event.stopPropagation();side.classList.toggle('open')">☰</button><h2>${page}</h2><span>${new Date().toDateString()}</span><button class="icon" aria-label="More options" onclick="event.stopPropagation();menu.hidden=!menu.hidden">⋮</button><div id="menu" hidden><div class="mh">Welcome to ${user}</div>${mi.map(([ic,t,f])=>`<button onclick="menu.hidden=true;${f}">${ic} ${t}</button>`).join('')}</div></header>`;
+if(page=='Dashboard'){
+const day=Object.values(D.att[today()]||{}),month=Object.entries(D.att).filter(([d])=>d.startsWith(today().slice(0,7))).flatMap(x=>Object.values(x[1]));
+const here=a=>a.filter(v=>v=='P'||v=='Late').length;
+const c=[['Students',D.Students.filter(s=>s.status=='Active').length],['Teachers',D.Teachers.length],['Staff',D.Staff.length],['Classes',D.Classes.length],['Today attendance',pct(here(day),day.length)+'%'],['Monthly attendance',pct(here(month),month.length)+'%']];
+const ic=['👨‍🎓','👩‍🏫','👥','🏫','✅','📅'],hr=new Date().getHours();
+h+=`<div class="card cloud">${D.set.logo?`<img alt="" src="${esc(D.set.logo)}">`:'🎓'}<div><b>${esc(D.set.name)}</b><br><small>● Offline mode — data is saved on this device (cloud not connected)</small></div></div>`;
+h+=`<div class="card hero"><h2>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}, ${user}</h2>${['Students','Attendance','Face Attendance','Results','Notices'].map(p=>`<button onclick="go('${p}')">${IC[p]} ${p}</button>`).join('')}${user=='Admin'?'<button onclick="addStudent()">➕ Add student</button>':''}</div>`;
+h+=`<div class="cards">${c.map((x,i)=>`<div class="card"><span>${ic[i]}</span>${x[0]}<b>${x[1]}</b></div>`).join('')}</div>`;
+h+=`<div class="rings">${ring('Today attendance',pct(here(day),day.length))}${ring('Monthly attendance',pct(here(month),month.length))}</div><div class="card"><h3>Class performance</h3>`;
+h+=[...new Set(D.Students.map(s=>s.cls))].map(k=>{const r=D.Results.filter(r=>stu(r.gr)?.cls==k);return r.length?bar('Class '+k,pct(r.reduce((a,x)=>a+ +x.marks,0),r.reduce((a,x)=>a+ +x.max,0))):''}).join('')||'The chart appears here after you add results.';
+h+=`</div><div class="card"><h3>Recent activity</h3>${D.log.slice(0,6).map(x=>`<p>${esc(x)}</p>`).join('')||'No activity yet.'}</div>`}
+else if(page=='Warnings')h+=warnPage();
+else if(page=='Upload Students')h+=uploadPage();
+else if(page=='Face Attendance')h+=facePage();
+else if(F[page]){
+const f=fields(page).filter(x=>x.t!='area').slice(0,7),can=canEdit();
+h+=`<div class="bar"><input placeholder="Search" value="${esc(q)}" oninput="q=this.value;list()">${can?`<button class="gold" onclick="form()">${page=='Students'?'+ Add student':'Add record'}</button>`:''}<button onclick="csv()">Excel (CSV)</button><button onclick="printList()">Print / PDF</button></div><div id="list"></div>`;
+if(page=='Results')h+=`<div class="bar" style="margin-top:12px"><input id="ex" placeholder="Exam name"><input id="ec" placeholder="Class"><button onclick="merit()">Merit list</button></div><div id="merit"></div>`}
+else if(page=='Attendance'){
+const cl=[...new Set(D.Students.map(s=>s.cls+'-'+(s.section||'')))];
+h+=`<div class="bar">${addStuBtn()}<input type="date" id="ad" value="${today()}" onchange="attList()"><select id="ac" onchange="attList()">${cl.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button onclick="printList()">Print</button></div><div id="list"></div>`}
+else if(page=='Certificates')h+=`<div class="bar">${addStuBtn()}</div><div class="card"><div class="fg"><label>Certificate<select id="ct">${['School Leaving Certificate','Character Certificate','Bonafide Certificate','Student ID Card','Admit Card'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>GR number (one student)<input id="cg"></label><label>Or an entire class (ID / Admit)<input id="ck"></label><label>Leaving date<input id="cd" type="date" value="${today()}"></label><label>Leaving reason<input id="cr" value="Parent's request"></label><label>Conduct<input id="cc" value="Good"></label><label>Exam name (Admit card)<input id="ce"></label></div><button class="gold" onclick="cert()">Create and print</button></div><h3>Issued register</h3>`+table(['No.','Date','GR','Certificate'],D.Issued.map(x=>`<tr><td>${x.no}</td><td>${x.date}</td><td>${esc(x.gr)}</td><td>${esc(x.type)}</td></tr>`).reverse());
+else if(page=='Census'){const cl=[...new Set(D.Students.map(x=>x.cls))],a=D.Students.filter(x=>x.status=='Active'),n=(k,g)=>a.filter(x=>x.cls==k&&(!g||x.gender==g)).length;
+h+=`<div class="bar"><button onclick="printList()">Print enrollment</button><button onclick="grPrint()">Print GR register</button></div><div id="list">${table(['Class','Boys','Girls','Total','Monthly'],cl.map(k=>`<tr><td>${esc(k)}</td><td>${n(k,'Boy')}</td><td>${n(k,'Girl')}</td><td>${n(k)}</td><td>${mring(a.filter(x=>x.cls==k).map(x=>x.gr),today().slice(0,7))}</td></tr>`))}</div><div class="card" style="margin-top:12px"><h3>Class promotion</h3><div class="fg"><input id="pf" placeholder="Current class"><input id="pt" placeholder="New class"></div><button onclick="promote()">Promote</button></div>`}
+else if(page=='Calculator')h+=`<div class="card"><input id="cout" value="0" readonly aria-label="Result"><div class="keys">${['C','(',')','⌫','7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'].map(k=>`<button onclick="key('${k}')">${k}</button>`).join('')}</div></div>`;
+else if(page=='Backup')h+=`<div class="card"><p>Save a backup file every week.</p><button class="gold" onclick="download('school-backup.json',JSON.stringify(D))">Download backup</button></div><div class="card">Restore backup<input type="file" accept=".json" onchange="restore(this.files[0])"></div>`;
+else h+=`<div class="card"><div class="fg"><label>School name<input id="sn" value="${esc(D.set.name)}"></label><label>School address<input id="sa" value="${esc(D.set.addr)}"></label><label>Phone<input id="sp" value="${esc(D.set.phone)}"></label><label>Head master name<input id="sh" value="${esc(D.set.hm)}"></label><label>Session<input id="ss" value="${esc(D.set.session)}"></label><label>Created by<input id="sb" value="${esc(D.set.by)}"></label><label>Society / identification<input id="sy" value="${esc(D.set.society)}"></label><label>School logo<input id="sl" type="file" accept="image/*"></label></div><button class="gold" onclick="settings()">Save settings</button></div>`;
+main.dataset.p=page;main.innerHTML=h;
+document.querySelectorAll('#bnav button').forEach(b=>{b.hidden=!pages().includes(b.dataset.t);b.classList.toggle('on',b.dataset.t==page)});if(page=='Dashboard')fx(main);if(page=='Warnings')wlist();else if(F[page])list();if(page=='Face Attendance')faceStart();if(page=='Attendance')attList()}
+function rows(){return D[page].map((r,i)=>[r,i]).filter(([r])=>JSON.stringify({...r,photo:'',n:stu(r.gr)?.name}).toLowerCase().includes(q.toLowerCase()))}
+function list(){const f=fields(page).filter(x=>x.t!='area').slice(0,7),extra=hasGr(page),edit=canEdit();
+$('list').innerHTML=table([...f.map(x=>x.l),...(extra?['Student']:[]),...(page=='Results'?['Grade']:[]),...(page=='Students'?['Monthly']:[]),'Actions'],rows().map(([r,i])=>`<tr>${f.map(x=>`<td>${x.k=='photo'?(r.photo?`<img alt="" src="${esc(r.photo)}">`:'—'):esc(r[x.k])}</td>`).join('')}${extra?`<td>${esc(stu(r.gr)?.name)}</td>`:''}${page=='Results'?`<td>${mini(pct(+r.marks,+r.max))} ${grade(r.marks/r.max*100)}</td>`:''}${page=='Students'?`<td>${mring([r.gr],today().slice(0,7))}</td>`:''}<td>${edit?`<button onclick="form(${i})">Edit</button> <button class="red" onclick="del(${i})">Delete</button>`:''}${page=='Warnings'?` <button onclick="warnPrint(${i})">Letter</button>`:''}</td></tr>`))}
+function form(i){const r=D[page][i]||{};
+dlg.innerHTML=`<form><h3>${i==null?'Add':'Edit'} — ${page}</h3><div class="fg">${fields(page).map(x=>`<label>${x.l}${x.r?' *':''}${x.t.includes('|')?`<select name="${x.k}">${x.t.split('|').map(o=>`<option ${r[x.k]==o?'selected':''}>${o}</option>`).join('')}</select>`:x.t=='area'?`<textarea name="${x.k}">${esc(r[x.k])}</textarea>`:`<input name="${x.k}" type="${x.t}" ${x.t=='file'?'accept="image/*"':`value="${esc(r[x.k])}"`} ${x.r?'required':''} ${x.t=='number'?'min="0" step="any"':''}>`}</label>`).join('')}</div><button class="gold">Save</button> <button type="button" onclick="dlg.close()">Cancel</button></form>`;
+dlg.showModal();
+dlg.firstChild.onsubmit=async e=>{e.preventDefault();const o={...r};
+for(const[k,v]of new FormData(e.target)){if(k!='photo')o[k]=v.trim();else if(v.size)o.photo=await shrink(v)}
+const other=D[page].filter((_,j)=>j!==i);
+if(page=='Students'&&other.some(s=>s.gr==o.gr))return alert('This GR number already exists.');
+if(hasGr(page)&&!stu(o.gr))return alert('No student found with this GR number.');
+if(page=='Results'){if(+o.marks>+o.max||+o.max<=0)return alert('Check the marks.');if(other.some(x=>x.gr==o.gr&&x.exam==o.exam&&x.subject==o.subject))return alert('These marks are already recorded.')}
+if(page=='Students'&&r.gr&&r.gr!=o.gr){Object.keys(F).filter(hasGr).flatMap(k=>D[k]).concat(D.Issued).forEach(x=>{if(x.gr==r.gr)x.gr=o.gr});Object.values(D.att).forEach(d=>{if(r.gr in d){d[o.gr]=d[r.gr];delete d[r.gr]}})}
+if(i==null)D[page].push(o);else D[page][i]=o;
+save((i==null?'Added ':'Edited ')+page);dlg.close();list()}}
+function shrink(file){return new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,240/im.width);c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL('image/jpeg',.7))};im.onerror=()=>ok('');im.src=URL.createObjectURL(file)})}
+function del(i){if(!confirm('Are you sure you want to delete this?'))return;
+if(page=='Students'&&Object.keys(F).filter(hasGr).some(k=>D[k].some(x=>x.gr==D.Students[i].gr)))return alert('This student has record history. Change the status to "Left" instead.');
+D[page].splice(i,1);save('Deleted '+page);list()}
+function attList(){const d=$('ad').value,day=D.att[d]||{};
+$('list').innerHTML=table(['GR','Name','Status on '+esc(d),'Monthly'],D.Students.filter(s=>s.status=='Active'&&s.cls+'-'+(s.section||'')==$('ac').value).map(s=>{return`<tr><td>${esc(s.gr)}</td><td>${esc(s.name)}</td><td><select data-g="${esc(s.gr)}" onchange="mark(this)"><option value="">Not marked</option>${['P','A','Leave','Late'].map(v=>`<option ${day[s.gr]==v?'selected':''}>${v}</option>`).join('')}</select></td><td>${mring([s.gr],d.slice(0,7))}</td></tr>`}))}
+function mark(el){const d=$('ad').value;if(!d)return;D.att[d]??={};if(el.value)D.att[d][el.dataset.g]=el.value;else delete D.att[d][el.dataset.g];save();attList()}
+function merit(){const t={};D.Results.filter(r=>r.exam.toLowerCase()==ex.value.trim().toLowerCase()&&stu(r.gr)?.cls==ec.value.trim()).forEach(r=>{t[r.gr]??=[0,0];t[r.gr][0]+=+r.marks;t[r.gr][1]+=+r.max});
+const a=Object.entries(t).map(([g,[m,x]])=>({g,m,x,p:m/x*100})).sort((a,b)=>b.p-a.p);
+$('merit').innerHTML=table(['Position','GR','Name','Total','%','Grade'],a.map(s=>`<tr><td>${a.findIndex(y=>y.p==s.p)+1}</td><td>${esc(s.g)}</td><td>${esc(stu(s.g).name)}</td><td>${s.m}/${s.x}</td><td>${mini(Math.round(s.p))}</td><td>${grade(s.p)}</td></tr>`))}
+function out(html){$('print').innerHTML=html;setTimeout(()=>window.print(),100)}
+function printList(){const src=$('merit')?.innerHTML?$('merit'):$('list');if(!src)return alert('There is no list to print on this page.');const c=src.cloneNode(true);c.querySelectorAll('select').forEach(s=>s.replaceWith($('list').querySelector(`[data-g="${CSS.escape(s.dataset.g)}"]`).value||'—'));
+const t=c.querySelector('table');if(!t)return window.print();if(F[page]&&!$('merit')?.innerHTML)t.querySelectorAll('tr').forEach(r=>r.lastElementChild.remove());out(`<h2>${esc(D.set.name)} — ${page}</h2>${c.innerHTML}`)}
+const head=()=>`${D.set.logo?`<img alt="" width="70" src="${esc(D.set.logo)}">`:''}<h1>${esc(D.set.name)}</h1><p>${esc(D.set.addr)} ${esc(D.set.phone)}<br>${esc(D.set.session)}</p>`;
+const sign=()=>`<p style="display:flex;justify-content:space-between;margin-top:50px"><span>Class teacher: ________</span><span>Head master ${esc(D.set.hm)}: ________</span></p>`;
+function cert(){const t=ct.value,card=t.includes('Card'),k=ck.value.trim(),one=stu(cg.value.trim());
+const list=card&&k?D.Students.filter(x=>x.cls==k&&x.status=='Active'):one?[one]:[];
+if(!list.length)return alert('Student not found.');
+if(t=='Admit Card'&&!ce.value.trim())return alert('Enter the exam name.');
+const leaving=t.startsWith('School');
+if(leaving&&!confirm('Creating a leaving certificate changes the student’s status to "Left". Continue?'))return;
+const html=list.map(x=>{const no=D.Issued.length+1;D.Issued.push({no,date:today(),gr:x.gr,type:t});
+const pic=x.photo?`<img alt="" width="80" src="${esc(x.photo)}">`:'';
+const info=`<b>${esc(x.name)}</b><br>Father: ${esc(x.father)}<br>GR: ${esc(x.gr)} · Roll: ${esc(x.roll)}<br>Class: ${esc(x.cls)} ${esc(x.section)}`;
+if(t=='Student ID Card')return`<div class="id idc"><div class="idh"><span>${esc(D.set.name)}</span><small>Student ID Card</small></div><div class="idb">${pic||'<div class="ph"></div>'}<div class="idi"><b>${esc(x.name)}</b><span>Father: ${esc(x.father)}</span><span>GR ${esc(x.gr)} · Roll ${esc(x.roll)}</span><span>Class ${esc(x.cls)} ${esc(x.section)}</span><span>Contact: ${esc(x.contact)}</span></div></div><div class="idf">Session ${esc(D.set.session)}</div></div>`;
+if(t=='Admit Card'){const ds=D['Date Sheet'].filter(d=>d.cls==x.cls&&d.exam.toLowerCase()==ce.value.trim().toLowerCase());
+return`<div class="id adm">${head()}<h2>Admit Card — ${esc(ce.value)}</h2><div class="idb">${pic||'<div class="ph"></div>'}<div class="idi">${info}</div></div>${table(['Date','Subject','Time'],ds.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(d.subject)}</td><td>${esc(d.time)}</td></tr>`))}${sign()}</div>`}
+const who=`<b>${esc(x.name)}</b>, child of <b>${esc(x.father)}</b>, GR No. ${esc(x.gr)}`;
+const body=leaving?`This is to certify that ${who}, born on ${esc(x.dob)} at ${esc(x.bplace)}, was admitted on ${esc(x.adm)} and left on ${esc(cd.value)} from Class ${esc(x.cls)}.<br>Reason: ${esc(cr.value)} · Conduct: ${esc(cc.value)}`:t.startsWith('Char')?`This is to certify that ${who}, of Class ${esc(x.cls)}, bears ${esc(cc.value.toLowerCase())} conduct and moral character.`:`This is to certify that ${who}, is a bonafide student of Class ${esc(x.cls)} of this school. Date of birth: ${esc(x.dob)}.`;
+if(leaving)x.status='Left';
+return`<div class="cert">${head()}<h2>${t}</h2><p>No. ${no} · Date: ${today()}</p>${pic}<p>${body}</p>${sign()}</div>`}).join('');
+save('Issued '+t);draw();out(card?`<div class="ids">${html}</div>`:html)}
+const WCAT=['Late coming','Absent without leave','Homework not done','Uniform / appearance','Disrespect to staff','Disturbance in class','Fighting / bullying','Damage to property','Fee not paid','No specific category'];
+const WACT=['Verbal warning','Written warning given','Parent called','Parent meeting required','Detention','Suspension recommended','Other (write below)'];
+const WLVL=['1st warning','2nd warning','Final warning'];
+function autoLetter(x,cat,reason,level,act){return `This is to inform that ${x.name} (GR ${x.gr}, Class ${x.cls}${x.section?'-'+x.section:''}) is issued a ${level.toLowerCase()}${cat&&cat!='No specific category'?' for: '+cat:''}. Reason: ${reason} Action taken: ${act}. The student is advised to avoid such behaviour in future.`}
+function warnPage(){
+  const m=today().slice(0,7),cnt={};D.Warnings.forEach(w=>cnt[w.gr]=(cnt[w.gr]||0)+1);
+  const monthly=D.Warnings.filter(w=>(w.date||'').startsWith(m)).length,repeat=Object.values(cnt).filter(c=>c>1).length;
+  const cls=[...new Set(D.Students.map(s=>s.cls).filter(Boolean))];
+  return `<div class="card wtop"><div><h3>Student warnings</h3><small>Choose a student, enter the reason, and print the letter</small></div><div class="wbtns">${addStuBtn()}<button class="gold" onclick="warnForm()">+ New warning</button></div></div>
+  <div class="cards"><div class="card"><span>⚠️</span>Total warnings<b>${D.Warnings.length}</b></div><div class="card"><span>📅</span>This month<b>${monthly}</b></div><div class="card"><span>🔁</span>Students with more than one<b>${repeat}</b></div></div>
+  <div class="bar"><input placeholder="Search name, GR or reason" value="${esc(q)}" oninput="q=this.value;wlist()"><select id="wf" onchange="wlist()"><option value="">All classes</option>${cls.map(c=>`<option ${c==$('wf')?.value?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+  <div id="list"></div>`}
+function wlist(){
+  const c=$('wf')?.value||'',cnt={};D.Warnings.forEach(w=>cnt[w.gr]=(cnt[w.gr]||0)+1);
+  const items=D.Warnings.map((w,i)=>({w,i,x:stu(w.gr)||{}})).filter(({w,x})=>(!c||x.cls==c)&&JSON.stringify({...w,n:x.name}).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(b.w.date||'').localeCompare(a.w.date||''));
+  $('list').innerHTML=table(['Date','GR','Student','Class','Reason','Level','Action','Actions'],items.map(({w,i,x})=>`<tr><td>${esc(w.date)}</td><td>${esc(w.gr)}</td><td>${esc(x.name||'Record missing')}${cnt[w.gr]>1?` <span class="rep">${cnt[w.gr]} warnings</span>`:''}</td><td>${esc(x.cls)}</td><td>${w.cat&&w.cat!='No specific category'?`<b>${esc(w.cat)}</b><br>`:''}${esc(w.reason)}</td><td>${esc(w.level||'—')}</td><td>${esc(w.action)}</td><td class="acts"><button onclick="warnPrint(${i})">Letter</button> <button onclick="warnForm(${i})">Edit</button> <button class="red" onclick="warnDel(${i})">Delete</button></td></tr>`));
+}
+function warnForm(i){
+  const r=i==null?{}:(D.Warnings[i]||{});
+  const known=WACT.includes(r.action)?r.action:(r.action?WACT[WACT.length-1]:WACT[0]);
+  const actOther=known==WACT[WACT.length-1]&&!WACT.slice(0,-1).includes(r.action)?r.action:'';
+  dlg.innerHTML=`<form class="wform"><h3>${i==null?'New student warning':'Edit warning'}</h3>
+  <label>Student GR number *<input name="gr" id="wgr" list="wdl" value="${esc(r.gr)}" placeholder="Enter GR number or name" autocomplete="off" oninput="wpick()" required></label>
+  <datalist id="wdl">${D.Students.map(s=>`<option value="${esc(s.gr)}">${esc(s.name)} · ${esc(s.cls)}${s.section?'-'+esc(s.section):''}</option>`).join('')}</datalist>
+  <div id="winfo" class="wi-info">Select a student</div>
+  <div class="fg"><label>Date *<input name="date" type="date" value="${esc(r.date||today())}" required></label>
+  <label>Warning level<select name="level">${WLVL.map(x=>`<option ${r.level==x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Category<select name="cat">${WCAT.map(x=>`<option ${r.cat==x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Action taken<select name="action" id="wact" onchange="$('wao').hidden=!this.value.startsWith('Other')">${WACT.map(x=>`<option ${known==x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+  <label id="wao" ${known==WACT[WACT.length-1]?'':'hidden'}>Action (enter your own)<input name="actOther" value="${esc(actOther)}" placeholder="Enter the action"></label>
+  <label>Reason (in your own words) *<textarea name="reason" rows="3" required placeholder="Enter the reason for the warning">${esc(r.reason)}</textarea></label>
+  <label>Letter text (leave blank to generate automatically)<textarea name="text" rows="4">${esc(r.text)}</textarea></label>
+  <div class="facts"><button class="gold">Save warning</button> <button type="button" onclick="dlg.close()">Cancel</button></div></form>`;
+  dlg.showModal();wpick();
+  dlg.firstChild.onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),gr=String(f.get('gr')).trim(),x=stu(gr);
+    if(!x)return alert('No student found with this GR number.');
+    const reason=String(f.get('reason')).trim();if(!reason)return alert('A reason for the warning is required.');
+    let act=String(f.get('action'));if(act.startsWith('Other'))act=String(f.get('actOther')).trim()||'Other';
+    const cat=String(f.get('cat')),level=String(f.get('level'));
+    const rec={gr:x.gr,date:String(f.get('date'))||today(),cat,level,reason,action:act,text:String(f.get('text')).trim()||autoLetter(x,cat,reason,level,act)};
+    if(i==null)D.Warnings.push(rec);else D.Warnings[i]=rec;
+    save(`Warning ${i==null?'added':'updated'}: ${x.name}`);dlg.close();draw()};
+}
+function wpick(){const el=$('wgr'),box=$('winfo');if(!el||!box)return;const v=el.value.trim();
+  const x=stu(v)||D.Students.find(s=>s.name.toLowerCase()==v.toLowerCase().replace(/\s*·.*$/,''));
+  if(x&&x.gr!=v)el.value=x.gr;
+  if(!x){box.innerHTML=v?'No student found with this GR number.':'Select a student';box.classList.toggle('bad',!!v);return}
+  box.classList.remove('bad');const prev=D.Warnings.filter(w=>w.gr==x.gr).length;
+  box.innerHTML=`<b>${esc(x.name)}</b><br>Father: ${esc(x.father)} · Class ${esc(x.cls)}${x.section?'-'+esc(x.section):''} · Status: ${esc(x.status)}<br>Previous warnings: <b>${prev}</b>`}
+function warnDel(i){if(!confirm('Delete this warning?'))return;D.Warnings.splice(i,1);save('Warning deleted');draw()}
+function warnPrint(i){const w=D.Warnings[i],x=stu(w.gr)||{};
+  out(`<div class="cert">${head()}<h2>Student Warning Letter</h2><p>Date: ${esc(w.date)}</p><p>Student: <b>${esc(x.name)}</b> · GR ${esc(w.gr)} · Class ${esc(x.cls)}${x.section?'-'+esc(x.section):''}<br>Father: ${esc(x.father)}</p>
+  <p>Warning level: <b>${esc(w.level||'—')}</b>${w.cat&&w.cat!='No specific category'?`<br>Category: <b>${esc(w.cat)}</b>`:''}</p>
+  <p><b>Reason:</b></p><p style="white-space:pre-wrap">${esc(w.reason)}</p><p><b>Letter:</b></p><p style="white-space:pre-wrap">${esc(w.text)}</p>
+  <p><b>Action taken:</b> ${esc(w.action)}</p><p>Parent signature: ________</p>${sign()}</div>`)}
+function grPrint(){out(`<h2>${esc(D.set.name)} — General Register</h2>`+table(['GR','Name','Father','DOB','Admission','Class','Status'],D.Students.map(x=>`<tr>${[x.gr,x.name,x.father,x.dob,x.adm,x.cls,x.status].map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`)))}
+function promote(){const a=pf.value.trim(),b=pt.value.trim(),l=D.Students.filter(x=>x.cls==a&&x.status=='Active');
+if(!b||!l.length)return alert('Check the class.');if(!confirm(l.length+' students: promote them?'))return;l.forEach(x=>x.cls=b);save('Promoted class '+a);draw()}
+function download(n,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text]));a.download=n;a.click()}
+function csv(){const f=fields(page).filter(x=>x.k!='photo'),c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+download(page+'.csv',[f.map(x=>c(x.l)).join(),...rows().map(([r])=>f.map(x=>c(r[x.k])).join())].join('\n'))}
+async function restore(file){try{const o=JSON.parse((await file.text()).replace(/^\ufeff/,''));
+if(!o.set||!o.att||!Array.isArray(o.Students))throw 0;
+if(!confirm('Current data will be replaced. Continue?'))return;D=o;fix();save('Restored backup');draw()}catch{alert('Invalid backup file.')}}
+async function settings(){D.set.name=sn.value.trim()||D.set.name;Object.assign(D.set,{addr:sa.value.trim(),phone:sp.value.trim(),hm:sh.value.trim(),session:ss.value.trim(),by:sb.value.trim(),society:sy.value.trim()});if(sl.files[0])D.set.logo=await shrink(sl.files[0]);save('Updated settings');draw();brand()}
+['gesturestart','gesturechange','dblclick'].forEach(e=>document.addEventListener(e,v=>v.preventDefault(),{passive:false}));
+addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault()});
+addEventListener('click',()=>{side.classList.remove('open');const m=$('menu');if(m)m.hidden=true});
+const shield='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l26 8v20c0 16-11 25-26 30C17 56 6 47 6 31V11z" fill="#1762A5" stroke="#D5AC55" stroke-width="4"/><path d="M16 22q8-4 16 2 8-6 16-2v20q-8-3-16 3-8-6-16-3z" fill="#fff"/><path d="M32 24v21" stroke="#1762A5" stroke-width="2"/></svg>';
+const building='<svg viewBox="0 0 320 180" role="img" aria-label="School building"><path fill="#8ecbf0" d="M0 0h320v180H0z"/><circle class="sun" cx="272" cy="34" r="17" fill="#ffe27a"/><path fill="#6fbf62" d="M0 145h320v35H0z"/><path fill="#f7f3e8" d="M55 80h210v70H55zM120 60h80v90h-80z"/><path fill="#31589a" d="M112 62l48-32 48 32z"/><path stroke="#555" d="M160 30V8"/><path class="flag" fill="#D5AC55" d="M160 8h22v12h-22z"/><g fill="#fff"><path class="cl" d="M20 40q4-16 22-10 14-14 28 2 16 0 14 12H22z"/><path class="cl cl2" d="M0 22q3-11 16-7 10-10 20 2 11 0 10 8H2z"/></g><path fill="#1f4e86" d="M70 95h16v20H70zM96 95h16v20H96zM208 95h16v20h-16zM234 95h16v20h-16zM146 150v-35q14-20 28 0v35z"/><g fill="#3f8f4a"><circle cx="30" cy="115" r="20"/><circle cx="290" cy="115" r="20"/></g><path stroke="#7a5230" stroke-width="6" d="M30 130v22M290 130v22"/></svg>';
+let want='Dashboard';
+function count(b){const m=/^(\d+)(%?)$/.exec(b.textContent);if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now();
+const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/900));b.textContent=Math.round(m[1]*k)+m[2];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function fx(root){if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const el=e.target;io.unobserve(el);el.style.transitionDelay=i*80+'ms';el.classList.remove('w');el.querySelectorAll('b').forEach(count);setTimeout(()=>el.style.transitionDelay='',900)}));
+root.querySelectorAll('.wc,.cards .card,.ws h2,.wf').forEach(el=>{el.classList.add('w');io.observe(el)})}
+function tick(){const c=$('clk');if(c)c.textContent=new Date().toLocaleTimeString('en-GB')}
+setInterval(tick,1000);
+const open_=indexedDB.open('sms-school',1);
+open_.onupgradeneeded=()=>open_.result.createObjectStore('kv');
+open_.onerror=()=>document.body.innerHTML='The database did not open. Open this file in Chrome (not in private mode).';
+open_.onsuccess=()=>{idb=open_.result;const g=idb.transaction('kv').objectStore('kv').get('db');
+g.onsuccess=()=>{D={...D,...g.result};fix();if(D.set.name=='My School')D.set.name='Government High School';D.set.society??='GHS Sindhi Jammat Society';D.set.session||='2026 – 2027';lname.textContent=D.set.name;lsoc.textContent=D.set.society||'';lmark.innerHTML=D.set.logo?`<img alt="" src="${esc(D.set.logo)}">`:shield;login.hidden=false;lfoot.innerHTML=`${esc(D.set.addr||'')}${D.set.phone?' · Phone '+esc(D.set.phone):''}<br>Session ${esc(D.set.session||'')}`;delete D.set.ap;delete D.set.tp}};
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+.jz{font-family:Poppins,system-ui,sans-serif;color:#111;margin:4px 0 20px}
+.jz h3{margin:22px 4px 12px;font-size:20px}
+.jt{display:flex;gap:14px;overflow-x:auto;padding:4px}
+.jz .jt button{background:none;color:#111;padding:0;min-width:76px;font:12px Poppins,sans-serif}
+.jt i{display:grid;place-items:center;width:70px;height:70px;margin:0 auto 6px;border-radius:50%;font:normal 32px serif;background:linear-gradient(145deg,#ffd45c,#e8477a)}
+.jf{display:flex;gap:8px;margin:0 4px 6px}.jf>*{flex:1;min-width:0}
+.js{position:relative;max-width:460px;margin:0 auto 34px;padding:0;isolation:isolate}
+.js:before,.js:after{content:"";position:absolute;inset:4px 6px;border-radius:18px;background:#6d1140;z-index:-1;transform:rotate(4deg)}
+.js:after{background:#3b1157;transform:rotate(-4deg)}
+.jc{background:linear-gradient(120deg,#fbf7ef,#e9e1d4);border-radius:18px;padding:16px;box-shadow:0 8px 20px #0003;overflow-wrap:anywhere}
+.jc header{all:unset;display:block;font-weight:700;color:#6d1140;margin-bottom:10px}
+.jb{display:flex;gap:14px;align-items:center}
+.jb img,.jb .ph{width:86px;height:106px;border-radius:12px;object-fit:cover;background:#0f4f45;color:#fff;display:grid;place-items:center;font-size:34px;flex:none}
+.jb p{margin:0;font-size:13px;line-height:1.7}.jb b{font-size:18px;display:block}
+.jz .jc button,.jz .more{margin-top:12px;width:100%;background:#fff;color:#111;border:1px solid #ddd;border-radius:30px;padding:10px;font-weight:600}
+#bnav{background:linear-gradient(#c3e8c8,#8cc9bd)!important;border:0!important}
+#bnav button{color:#111!important;font-weight:600}
+#bnav .on{background:#000!important;color:#fff!important;border-radius:40px}
+#bnav .on svg{background:none!important;box-shadow:none!important}
+</style>
+<script>
+(()=>{
+let cls='',exam='',nId=5,nAd=5;
+const card=(x,adm)=>{const ds=adm?D['Date Sheet'].filter(d=>d.cls==x.cls&&d.exam.toLowerCase()==exam.trim().toLowerCase()):[];
+return `<div class="js"><div class="jc"><header>${esc(D.set.name)}<br><small>${adm?'Admit card '+esc(exam):'Student ID card, session '+esc(D.set.session)}</small></header>
+<div class="jb">${x.photo?`<img alt="" src="${esc(x.photo)}">`:'<div class="ph">🎓</div>'}<p><b>${esc(x.name)}</b>Father: ${esc(x.father)}<br>GR ${esc(x.gr)}, Roll ${esc(x.roll)}<br>Class ${esc(x.cls)} ${esc(x.section)}</p></div>
+${ds.map(d=>`<small>${esc(d.date)}: ${esc(d.subject)} ${esc(d.time)}</small><br>`).join('')}<button data-p="${adm?'a':'i'}" data-g="${esc(x.gr)}">Print</button></div></div>`};
+function paint(){
+ const box=$('jz');if(!box)return;
+ const all=D.Students.filter(s=>s.status=='Active'),l=all.filter(s=>!cls||s.cls==cls);
+ const sec=(t,adm,n)=>`<h3>${t}</h3>${adm?`<div class="jf"><input id="jx" placeholder="Exam name, e.g. Annual 2027" value="${esc(exam)}"></div>`:''}${l.slice(0,n).map(x=>card(x,adm)).join('')||'<p>No students yet. Add them using "Upload file" above.</p>'}${l.length>n?`<button class="more" data-m="${adm?'a':'i'}">Show more (${l.length-n} remaining)</button>`:''}`;
+ box.innerHTML=`<div class="jf"><select id="jcl"><option value="">All classes</option>${[...new Set(all.map(s=>s.cls))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(c=>`<option value="${esc(c)}" ${c==cls?'selected':''}>Class ${esc(c)}</option>`).join('')}</select></div>${sec('Student ID cards',false,nId)}${sec('Admit cards',true,nAd)}`;
+}
+const base=draw;
+draw=function(){base();
+ if(page!='Dashboard'||user!='Admin')return;
+ const w=document.createElement('div');w.className='jz';
+ w.innerHTML=`<div class="jt">${[['📤','Upload file','Upload Students'],['👨‍🎓','Students','Students'],['✅','Attendance','Attendance'],['📜','Certificates','Certificates'],['🏆','Results','Results']].map(([i,t,p])=>`<button onclick="go('${p}')"><i>${i}</i>${t}</button>`).join('')}</div><div id="jz"></div>`;
+ const h=main.querySelector('.hero');h?h.after(w):main.append(w);paint();
+};
+document.addEventListener('change',async e=>{
+ if(e.target.id=='jcl'){cls=e.target.value;nId=nAd=5;paint()}
+ if(e.target.id=='jx'){exam=e.target.value;paint()}
+ if(e.target.id=='ufile'&&e.target.files[0]){
+  await uScan();
+  const bad=UROWS.filter(r=>!r.ok);
+  if(UROWS.length>bad.length){uImport();if(bad.length){UMSG+=` ${bad.length} rows chhor di gayin: `+bad.slice(0,10).map(r=>`row ${r._n} (${r.err})`).join(', ');draw()}}
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#jz button');if(!b)return;
+ if(b.dataset.m){b.dataset.m=='a'?nAd+=10:nId+=10;return paint()}
+ if(b.dataset.p=='a'&&!exam.trim())return alert('Enter the exam name first.');
+ const c=b.closest('.js').cloneNode(true);c.querySelector('button').remove();
+ D.Issued.push({no:D.Issued.length+1,date:today(),gr:b.dataset.g,type:b.dataset.p=='a'?'Admit Card':'Student ID Card'});save('Card printed');
+ out(`<div class="jz">${c.innerHTML}${b.dataset.p=='a'?sign():''}</div>`);
+});
+})();
+</script>
+<style>
+.jz .jt{gap:8px;overflow:visible;justify-content:space-between;flex-wrap:wrap}
+.jz .jt button{flex:1;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#082D55!important;font-size:11px;white-space:nowrap}
+.jz .jt i{width:56px;height:56px;font-size:28px;background:#082D55!important}
+#bnav button{font-size:8.5px!important;letter-spacing:0!important;box-shadow:none!important;white-space:nowrap}
+#bnav button:not(.on){background:none!important;border:0!important}
+</style>
+<style>.fcam{position:relative;border:2px solid #D5AC55;border-radius:18px;overflow:hidden;background:#082D55;min-height:200px}.fcam video{width:100%;display:block}.fcam canvas{display:none}#fa-hit,.fa-ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#fa-hit img,.fa-ph img{width:60px;border-radius:10px}</style>
+<script>
+(()=>{
+let fday='',fcl='',facing='user',hit={};
+const cut=()=>D.set.cut||'09:00',hm=()=>new Date().toTimeString().slice(0,5);
+const off=d=>new Date(d+'T12:00').getDay()==0||D.Holidays.some(h=>h.date==d);
+const status=(g,d)=>(D.att[d]||{})[g]||(off(d)?'Holiday':d<today()||(d==today()&&hm()>cut())?'A':'');
+const stamp=(d,g,v)=>{D.att[d]??={};D.attT??={};D.attT[d]??={};if(v){D.att[d][g]=v;D.attT[d][g]=hm()}else{delete D.att[d][g];delete D.attT[d][g]}};
+const active=()=>D.Students.filter(s=>s.status=='Active');
+async function enrol(s,src){
+ await faceModels();
+ const im=new Image();im.src=src;await im.decode();
+ const all=await faceapi.detectAllFaces(im,new faceapi.TinyFaceDetectorOptions({inputSize:416})).withFaceLandmarks().withFaceDescriptors();
+ if(all.length!=1)throw new Error('The photo must show exactly one clear face');
+ s.face=Array.from(all[0].descriptor);s.faceConsent??=today();
+}
+const baseForm=form;
+form=function(i){
+ baseForm(i);if(page!='Students')return;
+ const f=dlg.querySelector('form'),ph=f.querySelector('[name=photo]'),old=D.Students[i]||{};
+ const box=document.createElement('div');box.className='fa-ph';
+ box.innerHTML=`${old.photo?`<img alt="" src="${esc(old.photo)}">`:''}<label class="fopt"><input type="checkbox" id="fa-ok" ${old.faceConsent?'checked':''}> The school and parent/guardian have consented to face attendance</label>${old.photo?'<label class="fopt"><input type="checkbox" id="fa-del"> Delete photo and face data</label>':''}`;
+ box.prepend(ph.closest('label'));f.querySelector('.fg').after(box);
+ const base=f.onsubmit;
+ f.onsubmit=async e=>{e.preventDefault();
+  const file=ph.files[0],ok=$('fa-ok').checked,del=$('fa-del')?.checked,gr=f.elements.gr.value.trim(),oldGr=old.gr;
+  await base(e);if(dlg.open)return;
+  const s=stu(gr);if(!s)return;
+  if(oldGr&&oldGr!=gr)Object.values(D.attT||{}).forEach(d=>{if(oldGr in d){d[gr]=d[oldGr];delete d[oldGr]}});
+  if(del){s.photo='';delete s.face;delete s.faceConsent}
+  else{
+   if(file||!ok)delete s.face;
+   if(!ok)delete s.faceConsent;
+   else if(s.photo&&!s.face){const u=file?URL.createObjectURL(file):s.photo;
+    try{toast('Enrolling face…');await enrol(s,u)}catch(x){alert('Student saved, but face enrollment failed: '+x.message)}
+    if(file)URL.revokeObjectURL(u)}
+  }
+  save(`Face profile checked: ${s.name}`);list();
+ };
+};
+facePage=function(){
+ const d=fday||today(),all=active().filter(s=>!fcl||s.cls+'-'+(s.section||'')==fcl),st=all.map(s=>status(s.gr,d));
+ const p=st.filter(v=>v=='P'||v=='Late').length,a=st.filter(v=>v=='A').length,keys=[...new Set(active().map(s=>s.cls+'-'+(s.section||'')))].sort();
+ const stat=(l,v)=>`<div class="card">${l}<b>${v}</b></div>`;
+ const hist=Object.keys(D.att).sort().reverse().slice(0,30);
+ return `<div class="card"><h3>Face attendance</h3><span id="fstat" class="fstat">Camera is off. Select "Start camera".</span>
+<div class="facts"><button class="gold" onclick="faceStart()">Start camera</button> <button onclick="faceStop();fsetMsg('Camera is off')">Stop</button> <button data-fa="flip">Switch camera</button></div>
+<div class="fcam"><video id="fvid" autoplay muted playsinline></video><canvas id="fcv"></canvas></div><div id="fa-hit"></div>
+<label class="fopt"><input type="checkbox" ${FBLINK?'checked':''} onchange="FBLINK=this.checked">Confirm with a blink</label><div id="flog" class="flog"></div></div>
+<div class="bar"><input type="date" data-fa="day" value="${d}" max="${today()}"><select data-fa="cls"><option value="">All classes</option>${keys.map(k=>`<option value="${esc(k)}" ${k==fcl?'selected':''}>${esc(k.replace(/-$/,''))}</option>`).join('')}</select></div>
+<div class="cards">${stat('Total students',all.length)}${stat('Present',p)}${stat('Absent',a)}${stat('Attendance',pct(p,p+a+st.filter(v=>v=='Leave').length)+'%')}</div>
+<div class="card"><h3>Class-wise</h3>${keys.map(k=>{const g=active().filter(s=>s.cls+'-'+(s.section||'')==k);return bar('Class '+k.replace(/-$/,''),pct(g.filter(s=>['P','Late'].includes(status(s.gr,d))).length,g.length))}).join('')}</div>
+<div class="card"><h3>Attendance of ${d}</h3>${table(['Photo','GR','Name','Class','Time','Status'],all.map(s=>`<tr><td>${s.photo?`<img alt="" width="36" src="${esc(s.photo)}">`:''}</td><td>${esc(s.gr)}</td><td>${esc(s.name)}</td><td>${esc(s.cls)} ${esc(s.section)}</td><td>${esc(D.attT?.[d]?.[s.gr]||'')}</td><td><select data-fa="mark" data-g="${esc(s.gr)}">${['','P','A','Leave','Late'].map(v=>`<option value="${v}" ${status(s.gr,d)==v?'selected':''}>${v||'Not marked'}</option>`).join('')}</select></td></tr>`))}
+<div class="facts"><button data-fa="absent">Mark remaining students absent</button> <button data-fa="csv">Download report (CSV)</button></div></div>
+<div class="card"><h3>History</h3>${table(['Date','Present','Absent recorded'],hist.map(k=>{const v=Object.values(D.att[k]);return `<tr><td>${k}</td><td>${v.filter(x=>x=='P'||x=='Late').length}</td><td>${v.filter(x=>x=='A').length}</td></tr>`}))}</div>
+${user=='Admin'?`<div class="card"><h3>Settings and privacy</h3><label>After this time, unmarked = Absent and scanned = Late <input type="time" data-fa="cut" value="${cut()}"></label><div class="facts"><button class="gold" data-fa="pending">Enroll pending photos</button> <button class="red" data-fa="wipe">Delete all face data</button></div></div>`:''}`;
+};
+faceStart=async function(){
+ faceStop();const v=$('fvid');if(!v)return;
+ if(!navigator.mediaDevices?.getUserMedia)return fsetMsg('Camera is not available here. Open the file through an https link in Chrome or Safari.');
+ try{
+  fsetMsg('Starting camera…');
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640}},audio:false});
+  if(page!='Face Attendance'){stream.getTracks().forEach(t=>t.stop());return}
+  faceStop();FS=stream;v.srcObject=stream;await v.play();
+  fsetMsg('Loading models…');await faceModels();
+  if(FS!==stream)return;hit={};FSEEN={};FT=setInterval(faceTick,500);fsetMsg('Look at the camera');
+ }catch(e){faceStop();fsetMsg(({NotAllowedError:'Camera access was denied. Allow it in your browser settings.',NotFoundError:'No camera found on this device.',NotReadableError:'Another app is using the camera.'})[e.name]||'Problem: '+e.message)}
+};
+faceTick=async function(){
+ const v=$('fvid');if(FBUSY||!FS||!v||v.readyState<2)return;FBUSY=true;
+ try{
+  const enr=active().filter(s=>s.face);if(!enr.length){fsetMsg('Enroll a student’s face first');return}
+  const dets=await faceapi.detectAllFaces(v,new faceapi.TinyFaceDetectorOptions({inputSize:320})).withFaceLandmarks().withFaceDescriptors();
+  if(!FS)return;let note=dets.length?'Face not recognized':'No face in view';
+  for(const det of dets){
+   const r=enr.map(s=>[faceapi.euclideanDistance(det.descriptor,s.face),s]).sort((a,b)=>a[0]-b[0]);
+   if(r[0][0]>FTH||(r[1]&&r[1][0]-r[0][0]<.05))continue;
+   const s=r[0][1],now=Date.now(),h=hit[s.gr]&&now-hit[s.gr].t<3000?hit[s.gr]:{n:0,shut:false,blink:false};
+   const ear=(eyeEAR(det.landmarks.getLeftEye())+eyeEAR(det.landmarks.getRightEye()))/2;
+   if(ear<.21)h.shut=true;else if(h.shut)h.blink=true;
+   h.n++;h.t=now;hit[s.gr]=h;
+   $('fa-hit').innerHTML=`${s.photo?`<img alt="" src="${esc(s.photo)}">`:''}<p><b>${esc(s.name)}</b><br>GR ${esc(s.gr)}, Class ${esc(s.cls)} ${esc(s.section)}</p>`;
+   const d=today(),cur=(D.att[d]||{})[s.gr];
+   if(['P','Late','Leave'].includes(cur))note=`${s.name}: already marked ${cur=='Leave'?'Leave':'Present'}`;
+   else if(h.n<3||(FBLINK&&!h.blink))note=`${s.name}: look straight ahead${FBLINK?' and blink':''}`;
+   else{const mark=hm()>cut()?'Late':'P';stamp(d,s.gr,mark);save(`Face attendance: ${s.name}`);note=`${s.name}: marked ${mark=='P'?'Present':'Late'}`;FLOG.unshift(`${hm()} ${note}`);$('flog').textContent=FLOG[0]}
+  }
+  fsetMsg(note);
+ }catch(e){fsetMsg('Scan problem: '+e.message)}finally{FBUSY=false}
+};
+mark=function(el){const d=$('ad').value;if(!d)return;stamp(d,el.dataset.g,el.value);save();attList()};
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset?.fa;if(!k)return;
+ if(k=='day')fday=t.value;else if(k=='cls')fcl=t.value;else if(k=='cut'&&t.value){D.set.cut=t.value;save('Attendance time set')}
+ else if(k=='mark'){stamp(fday||today(),t.dataset.g,t.value);save('Attendance corrected')}else return;draw()});
+document.addEventListener('click',async e=>{const k=e.target.closest('button[data-fa]')?.dataset.fa;if(!k)return;const d=fday||today();
+ if(k=='flip'){facing=facing=='user'?'environment':'user';return faceStart()}
+ if(k=='csv'){const q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+  return download(`attendance-${d}.csv`,['Date,GR,Name,Class,Section,Time,Status',...active().filter(s=>!fcl||s.cls+'-'+(s.section||'')==fcl).map(s=>[d,s.gr,s.name,s.cls,s.section,D.attT?.[d]?.[s.gr],status(s.gr,d)].map(q).join(','))].join('\n'))}
+ if(k=='absent'){if(off(d))return alert('This is a holiday.');if(!confirm(d+': mark the remaining students absent?'))return;active().filter(s=>(!fcl||s.cls+'-'+(s.section||'')==fcl)&&!D.att[d]?.[s.gr]).forEach(s=>stamp(d,s.gr,'A'));save('Absent recorded')}
+ if(user!='Admin')return draw();
+ if(k=='wipe'){if(!confirm('Delete face data for all students?'))return;D.Students.forEach(s=>{delete s.face;delete s.faceConsent});save('All face data deleted')}
+ if(k=='pending'){const l=active().filter(s=>s.photo&&s.faceConsent&&!s.face);let n=0;for(const s of l){try{await enrol(s,s.photo);n++}catch(x){}}save(`Pending faces enrolled: ${n}/${l.length}`)}
+ draw()});
+})();
+</script>
+<style>
+#au{font-family:Poppins,system-ui,sans-serif;color:var(--at);--at:#101D36;--ab:#fff}
+#au.dk{--at:#eef3ff;--ab:#0b1f3a}
+.lcard:has(#au){background:none!important;box-shadow:none!important}
+.lcard:has(#au)>:not(#au):not(.lbrand){display:none!important}
+#au .box{background:color-mix(in srgb,var(--ab) 92%,transparent);backdrop-filter:blur(14px);border-radius:20px;padding:18px;box-shadow:0 14px 40px #0006;text-align:left}
+#au input:not([type=checkbox]){width:100%;box-sizing:border-box;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #9fb6d1;background:var(--ab);color:var(--at)}
+#au button{width:100%;margin-top:8px;padding:12px;border-radius:30px;border:1px solid #D5AC55;background:#082D55;color:#fff}
+#au button:disabled{opacity:.5}#au .lk{background:none;border:0;color:var(--at);text-decoration:underline;padding:6px}
+#au label{display:block;font-size:13px;margin:6px 0}
+#auchip{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:6px 14px}#auchip img{width:34px;height:34px;border-radius:50%}
+</style>
+<script>
+/* ===== FIREBASE CONFIG: paste your web app config here (in place of null) ===== */
+const FB_CONFIG={
+  apiKey:"AIzaSyAHckRcgbu0MhmHL1Tuik-d9hrgX_ZzGqw",
+  authDomain:"sms-de99e.firebaseapp.com",
+  projectId:"sms-de99e",
+  storageBucket:"sms-de99e.firebasestorage.app",
+  messagingSenderId:"318675986317",
+  appId:"1:318675986317:web:4330db6d162574c678ffc4",
+  measurementId:"G-0WP7WRRPBQ"
+};
+</script>
+<script>
+(()=>{
+const SDK='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
+let A,F,auth,db,me=null,mode='in',msg='',pending=null,dark=false;
+try{dark=localStorage.getItem('audark')=='1'}catch(e){}
+const ERR={'auth/invalid-credential':'Incorrect email or password.','auth/email-already-in-use':'An account with this email already exists.','auth/invalid-email':'Invalid email.','auth/weak-password':'Password is too weak.','auth/popup-closed-by-user':'Sign-in was canceled.','auth/popup-blocked':'Your browser blocked the pop-up. Please allow it.','auth/unauthorized-domain':'Add this website to Authorized domains in Firebase.','auth/operation-not-allowed':'This sign-in method is not enabled in the Firebase Console.','auth/network-request-failed':'Check your internet connection.','auth/too-many-requests':'Too many attempts. Try again later.','auth/requires-recent-login':'Sign in again and retry.'};
+const say=t=>{msg=t;const e=$('aumsg');if(e)e.textContent=t};
+const fail=e=>say(ERR[e.code]||'Problem: '+(e.code||e.message));
+const web=/^https?:$/.test(location.protocol);
+const WARN=web?'':'This file is opened directly from your phone. Google sign-in will not work. Upload it to a website (https) and open that link.';
+const good=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+function render(){
+ const c=document.querySelector('.lcard');if(!c)return;
+ let w=$('au');if(!w){w=document.createElement('div');w.id='au';c.append(w)}
+ w.className=dark?'dk':'';const off='',inp=(id,t,ph)=>`<input id="${id}" type="${t}" placeholder="${ph}" aria-label="${ph}">`;
+ const social=`<button data-au="google" ${off}>Continue with Google</button>`;
+ const show='<label><input type="checkbox" data-au="show"> Show password</label>';
+ w.innerHTML=`<div class="box"><p id="aumsg" role="status">${esc(msg)}</p>${mode=='up'?`<h2>Create account</h2>${inp('aun','text','Full name')}${inp('aue','email','Email')}${inp('aup','password','Password (8+, letters and numbers)')}${inp('aup2','password','Confirm password')}${show}<label><input type="checkbox" id="aut"> I accept the terms: I will use school data only for school work and will not share my account.</label><button data-au="up" ${off}>Create account</button><button class="lk" data-au="m-in">Back to sign in</button>`
+ :mode=='fp'?`<h2>Forgot password</h2>${inp('aue','email','Registered email')}<button data-au="fp" ${off}>Send reset email</button><button class="lk" data-au="m-in">Back</button>`
+ :`<h2>Sign in</h2>${inp('aue','email','Email')}${inp('aup','password','Password')}${show}<label><input type="checkbox" id="aur" checked> Remember me</label><button data-au="in" ${off}>Login</button>${social}<button class="lk" data-au="m-fp">Forgot password?</button><button class="lk" data-au="m-up">Create account</button>`}
+ <button class="lk" data-au="theme">${dark?'Light':'Dark'} mode</button></div>`;
+}
+async function enter(u){
+ if(u.providerData.some(p=>p.providerId=='password')&&u.providerData.length==1&&!u.emailVerified){await A.signOut(auth);return say('Verify your email first. Check your inbox and spam folder.')}
+ const ref=F.doc(db,'users',u.uid),snap=await F.getDoc(ref);
+ const p={name:u.displayName||u.providerData[0]?.displayName||'',email:u.email||'',photo:u.photoURL||'',provider:u.providerData.map(x=>x.providerId).join(', '),lastLogin:F.serverTimestamp()};
+ if(snap.exists())await F.updateDoc(ref,p);
+ else await F.setDoc(ref,{...p,uid:u.uid,createdAt:F.serverTimestamp(),status:'pending',role:''});
+ const d=snap.exists()?snap.data():{status:'pending'};
+ if(d.status!='active'||!['Admin','Teacher'].includes(d.role)){await A.signOut(auth);return say('Account created. Wait for Admin approval.')}
+ me={...p,role:d.role};user=d.role;msg='';login.hidden=true;go(want);
+}
+async function act(k){
+ if(k=='theme'){dark=!dark;try{localStorage.setItem('audark',+dark)}catch(e){}return render()}
+ if(k[0]=='m'){mode=k.slice(2);msg='';return render()}
+ if(k=='google'&&!web)return say(WARN);
+ if(!auth)return say(WARN||'Firebase is not connected yet. Check your internet and reload.');
+ const em=$('aue')?.value.trim(),pw=$('aup')?.value;
+ if(['in','up','fp'].includes(k)&&!/^\S+@\S+\.\S+$/.test(em))return say('Enter a valid email.');
+ try{
+  if(k=='fp'){await A.sendPasswordResetEmail(auth,em);return say('If this email is registered, a reset link has been sent.')}
+  if(k=='up'){const n=$('aun').value.trim();if(!n)return say('Enter your name.');if(!good(pw))return say('Password must be 8+ characters with letters and numbers.');if(pw!=$('aup2').value)return say('Passwords do not match.');if(!$('aut').checked)return say('Please accept the terms.');
+   const c=await A.createUserWithEmailAndPassword(auth,em,pw);await A.updateProfile(c.user,{displayName:n});await A.sendEmailVerification(c.user);await A.signOut(auth);mode='in';msg='Verification email sent. Verify your email, then sign in.';return render()}
+  if(k=='in'&&!pw)return say('Enter your password.');
+  say('Signing in…');
+  await A.setPersistence(auth,$('aur').checked?A.browserLocalPersistence:A.browserSessionPersistence);
+  let c;
+  if(k=='in')c=await A.signInWithEmailAndPassword(auth,em,pw);
+  else{const g=new A.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});c=await A.signInWithPopup(auth,g)}
+  if(pending){await A.linkWithCredential(c.user,pending);pending=null}
+  await enter(c.user);
+ }catch(e){
+  if(e.code=='auth/account-exists-with-different-credential'){pending=A.GoogleAuthProvider.credentialFromError(e);return say('An account with this email already exists. Sign in the way you did before and the two will be linked.')}
+  fail(e)}
+}
+function settings(){
+ dlg.innerHTML=`<form method="dialog"><h3>Account settings</h3><p>${esc(me.email)}<br>Role: ${esc(me.role)}<br>Login: ${esc(me.provider)}</p><label>Name<input id="aunm" value="${esc(me.name)}"></label>
+ <p><button type="button" data-au="save">Save name</button> <button type="button" data-au="l-google">Link Google</button> <button type="button" data-au="reset">Password reset email</button> <button>Close</button></p></form>`;dlg.showModal();
+}
+async function account(k){
+ try{const u=auth.currentUser;
+  if(k=='save'){const n=$('aunm').value.trim();if(!n)return;await A.updateProfile(u,{displayName:n});await F.updateDoc(F.doc(db,'users',u.uid),{name:n});me.name=n}
+  if(k.startsWith('l-'))await A.linkWithPopup(u,new A.GoogleAuthProvider());
+  if(k=='reset')await A.sendPasswordResetEmail(auth,me.email);
+  dlg.close();toast('Done');draw();
+ }catch(e){alert(ERR[e.code]||e.code||e.message)}
+}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-au]')?.dataset.au;if(!k)return;
+ if(k=='show')return document.querySelectorAll('#aup,#aup2').forEach(i=>i.type=e.target.checked?'text':'password');
+ if(k=='acct')return settings();if(k=='out')return A.signOut(auth).then(()=>location.reload(),fail);
+ if(k=='save'||k=='reset'||k.startsWith('l-'))return account(k);
+ act(k)});
+const base=draw;
+draw=function(){base();if(!me)return;
+ main.querySelector('header').insertAdjacentHTML('afterend',`<div id="auchip">${me.photo?`<img alt="" referrerpolicy="no-referrer" src="${esc(me.photo)}">`:''}<b>${esc(me.name||me.email)}</b><button data-au="acct">Account</button><button data-au="out">Logout</button></div>`);
+ [...menu.querySelectorAll('button')].forEach(b=>{if(b.textContent.includes('Logout')){b.onclick=null;b.removeAttribute('onclick');b.dataset.au='out'}});
+};
+async function boot(){
+ if(!FB_CONFIG){msg='Sign-in is disabled. Firebase is not connected.';return render()}
+ msg=WARN||'Connecting…';render();
+ try{
+  const [app,a,f]=await Promise.all([import(SDK+'app.js'),import(SDK+'auth.js'),import(SDK+'firestore.js')]);
+  A=a;F=f;const x=app.initializeApp(FB_CONFIG);auth=A.getAuth(x);db=F.getFirestore(x);
+  await auth.authStateReady();msg=WARN;render();
+  if(auth.currentUser)await enter(auth.currentUser);
+  A.onAuthStateChanged(auth,u=>{if(!u&&me)location.reload()});
+ }catch(e){fail(e)}
+}
+const t=setInterval(()=>{if(!login.hidden){clearInterval(t);boot()}},100);
+})();
+</script>
+<style>
+/* ===== Login icons + mobile ===== */
+#login.full{display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+#login.full:before{display:none}
+#login .lcard{width:100%;max-width:400px;margin:auto;flex:none;grid-template-columns:minmax(0,1fr)}
+#login .li{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#login .lchips span{display:inline-flex;align-items:center;gap:5px}
+#login .lchips .li{width:13px;height:13px;color:#f1d28a}
+#login h2{display:flex;align-items:center;gap:8px}
+#login h2 .li{color:#f1d28a}
+#login .box h2{justify-content:center;color:#0a2a55;margin:0}
+#login .box h2 .li{color:#1762A5}
+#login #au:not(.dk) h2{color:#0a2a55}
+#login #au.dk h2{color:#fff}
+#login .box label{display:flex;align-items:center;gap:8px;text-align:left;margin:0}
+#login .iw{position:relative;display:block;width:100%}
+#login .iw>.li{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#1762A5;pointer-events:none}
+#login .iw>input,#login .iw>select{width:100%;max-width:100%;margin:0;padding-left:40px;min-height:46px;font-size:16px}
+#login button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-width:0;min-height:46px;margin:0;padding:11px 14px}
+#login .box{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;max-width:100%}
+#login label input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}
+#login button .li.brand{background:#fff;border-radius:50%;padding:2px;width:24px;height:24px;stroke:none}
+#login .lfoot{overflow-wrap:anywhere}
+@media(max-width:380px){#login .lcard{padding:20px 14px}}
+@media(max-height:600px){#login .lmark{width:64px;height:64px;animation:none}#login .lmark svg,#login .lmark img{width:46px;height:46px}}
+</style>
+<script>
+(()=>{
+const P={
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',
+offline:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>',
+device:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18M12 21v-9M8.5 15.5 12 12l3.5 3.5"/>',
+add:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
+send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'};
+const ic=n=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const G='<svg class="li brand" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.3 5.500-4.800 7.200l7.700 6c4.500-4.200 7.200-10.400 7.200-17.600z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.700 24c0-1.600.3-3.100.8-4.600l-8-6.2A24 24 0 0 0 0 24c0 3.900.9 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.3-8.2 2.3-6.3 0-11.600-4.200-13.5-9.9l-7.9 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
+function deco(){
+ const c=document.querySelector('#login .lcard');if(!c)return;
+ const first=(e,h)=>{if(e&&!e.querySelector(':scope>.li')){e.insertAdjacentHTML('afterbegin',h)}};
+ c.querySelectorAll('.lchips span').forEach((e,i)=>first(e,ic(['lock','device','backup'][i]||'device')));
+ c.querySelectorAll('h2').forEach(e=>first(e,ic(/Create/.test(e.textContent)?'add':/Forgot/.test(e.textContent)?'key':'login')));
+ c.querySelectorAll('select,input:not([type=checkbox])').forEach(e=>{
+  if(e.parentNode.classList.contains('iw'))return;
+  const n=e.id=='role'||e.id=='aun'?'user':e.id=='aue'?'mail':'lock';
+  const w=document.createElement('span');w.className='iw';e.before(w);w.innerHTML=ic(n);w.append(e)});
+ c.querySelectorAll('button').forEach(b=>{
+  const k=b.dataset.au;
+  first(b,k=='google'?G:ic(k=='up'||k=='m-up'?'add':k=='fp'?'send':k=='m-fp'||k=='old'?'key':k=='m-in'?'back':k=='theme'?(/Light/.test(b.textContent)?'sun':'moon'):'login'))});
+}
+const c=document.querySelector('#login .lcard');
+new MutationObserver(deco).observe(c,{childList:true,subtree:true});deco();
+})();
+</script>
+<style>#login .lmark{width:132px;height:132px;background:none;box-shadow:0 0 30px #d5ac5566}#login .lmark .crest{width:100%;height:100%;border-radius:50%}#login .lmark img{width:100%;height:100%;background:#fff;object-fit:contain}
+@media(max-height:600px){#login .lmark{width:90px;height:90px}}</style>
+<script>(()=>{const m=document.getElementById('lmark'),S=`<svg class="crest" viewBox="0 0 200 200" role="img" aria-label="School crest"><circle cx="100" cy="100" r="98" fill="#fff" stroke="#D5AC55" stroke-width="4"/><g fill="#C8992F"><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(55 100 100) rotate(-62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(75 100 100) rotate(-62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(95 100 100) rotate(-62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(115 100 100) rotate(-62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(135 100 100) rotate(-62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(155 100 100) rotate(-62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(-55 100 100) rotate(62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(-75 100 100) rotate(62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(-95 100 100) rotate(62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(-115 100 100) rotate(62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(-135 100 100) rotate(62 100 18)"/><ellipse cx="100" cy="18" rx="4.5" ry="10" transform="rotate(-155 100 100) rotate(62 100 18)"/></g><path d="M52 42 Q100 28 148 42 V100 Q146 140 100 164 Q54 140 52 100Z" fill="#0c3566" stroke="#D5AC55" stroke-width="5"/><path d="M100 46c10 11 11 19 0 27-11-8-10-16 0-27z" fill="#f4b740"/><path d="M93 74h14l-4 20h-6z" fill="#D5AC55"/><path d="M62 92q22-9 38 6 16-15 38-6v34q-22-8-38 6-16-14-38-6z" fill="#fff"/><path d="M100 98v34M70 102q12-3 22 4M70 112q12-3 22 4M130 102q-12-3-22 4M130 112q-12-3-22 4" stroke="#0c3566" stroke-width="2" fill="none"/><path d="M42 150h116l-9 14 9 14H42l9-14z" fill="#D5AC55"/><text x="100" y="171" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" letter-spacing="3" fill="#0a2a55">GHS</text></svg>`;
+const put=()=>{if(!m.querySelector('img,.crest'))m.innerHTML=S};new MutationObserver(put).observe(m,{childList:true});put()})();</script>
+<script>(()=>{const L=document.getElementById('login'),lock=()=>['side','main','bnav'].forEach(i=>{const e=document.getElementById(i);if(e)e.inert=!user});new MutationObserver(lock).observe(L,{attributes:true});lock()})();</script>
+</body>
+</html>
